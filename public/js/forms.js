@@ -261,23 +261,53 @@ class FormManager {
         duration = 5000;
     }
 
-    notification.innerHTML = `
-      <div style="display: flex; align-items: flex-start; gap: 12px;">
-        <div style="flex-shrink: 0;">
-          <i class="${icon}" style="font-size: 18px;"></i>
-        </div>
-        <div style="flex: 1;">
-          <p style="font-weight: 500; margin: 0; line-height: 1.4;">${message}</p>
-          ${type === 'success' ? '<p style="font-size: 14px; opacity: 0.9; margin: 4px 0 0 0; line-height: 1.3;">Nos pondremos en contacto contigo pronto.</p>' : ''}
-        </div>
-        <button style="flex-shrink: 0; background: none; border: none; color: inherit; cursor: pointer; padding: 0; margin-left: 8px; opacity: 0.8; transition: opacity 0.2s;" 
-                onmouseover="this.style.opacity='0.6'" 
-                onmouseout="this.style.opacity='0.8'"
-                onclick="this.closest('.notification').classList.add('fade-out'); setTimeout(() => this.closest('.notification')?.remove(), 300)">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-    `;
+    const container = document.createElement('div');
+    container.style.cssText = 'display: flex; align-items: flex-start; gap: 12px;';
+
+    const iconWrapper = document.createElement('div');
+    iconWrapper.style.flexShrink = '0';
+    const iconEl = document.createElement('i');
+    iconEl.className = icon;
+    iconEl.style.fontSize = '18px';
+    iconWrapper.appendChild(iconEl);
+
+    const textWrapper = document.createElement('div');
+    textWrapper.style.flex = '1';
+    const messageEl = document.createElement('p');
+    messageEl.style.cssText = 'font-weight: 500; margin: 0; line-height: 1.4;';
+    messageEl.textContent = String(message ?? '');
+    textWrapper.appendChild(messageEl);
+
+    if (type === 'success') {
+      const subEl = document.createElement('p');
+      subEl.style.cssText = 'font-size: 14px; opacity: 0.9; margin: 4px 0 0 0; line-height: 1.3;';
+      subEl.textContent = 'Nos pondremos en contacto contigo pronto.';
+      textWrapper.appendChild(subEl);
+    }
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Cerrar notificación');
+    closeBtn.style.cssText = 'flex-shrink: 0; background: none; border: none; color: inherit; cursor: pointer; padding: 0; margin-left: 8px; opacity: 0.8; transition: opacity 0.2s;';
+    const closeIcon = document.createElement('i');
+    closeIcon.className = 'fas fa-times';
+    closeBtn.appendChild(closeIcon);
+
+    closeBtn.addEventListener('mouseenter', () => {
+      closeBtn.style.opacity = '0.6';
+    });
+    closeBtn.addEventListener('mouseleave', () => {
+      closeBtn.style.opacity = '0.8';
+    });
+    closeBtn.addEventListener('click', () => {
+      notification.classList.add('fade-out');
+      setTimeout(() => notification.remove(), 300);
+    });
+
+    container.appendChild(iconWrapper);
+    container.appendChild(textWrapper);
+    container.appendChild(closeBtn);
+    notification.appendChild(container);
 
     document.body.appendChild(notification);
 

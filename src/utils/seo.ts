@@ -21,8 +21,8 @@ export function generateStructuredData(config: StructuredDataConfig = {}) {
   const defaultConfig = {
     name: 'Jeroo Logic',
     description: 'Soluciones de software y automatización empresarial con tecnologías modernas',
-    url: 'https://www.jerroologic.com',
-    logo: 'https://www.jerroologic.com/logo.svg',
+    url: 'https://www.jeroologic.com',
+    logo: 'https://www.jeroologic.com/logo.svg',
     telephone: '+57-320-871-8037',
     addressCountry: 'CO',
     sameAs: ['https://wa.me/573208718037', 'https://t.me/573208718037'],
@@ -73,6 +73,6 @@ export function generatePageMetadata(
     title,
     description: description || defaultDescription,
     image: image || '/images/default-social.webp',
-    url: url || 'https://www.jerroologic.com'
+    url: url || 'https://www.jeroologic.com'
   };
 }

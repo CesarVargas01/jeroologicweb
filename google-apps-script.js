@@ -3,8 +3,22 @@
  * y guardarlos en Google Sheets
  */
 
-// ID de tu Google Sheet (extraído de la URL)
-const SHEET_ID = '1UGbgZd3_JYjRQkX9oeIXFt2V-xY-oXY9h0mktZgNrq8';
+/**
+ * Obtiene la hoja activa desde Script Properties (SHEET_ID) o el Spreadsheet vinculado
+ */
+function getTargetSheet() {
+  const props = PropertiesService.getScriptProperties();
+  const sheetId = props.getProperty('SHEET_ID');
+  const spreadsheet = sheetId
+    ? SpreadsheetApp.openById(sheetId)
+    : SpreadsheetApp.getActiveSpreadsheet();
+
+  if (!spreadsheet) {
+    throw new Error('No se encontró SHEET_ID en Script Properties ni un Spreadsheet vinculado.');
+  }
+
+  return spreadsheet.getActiveSheet();
+}
 
 /**
  * Función principal que maneja las peticiones POST
@@ -13,6 +27,17 @@ function doPost(e) {
   try {
     // Parsear los datos JSON recibidos
     const data = JSON.parse(e.postData.contents);
+
+    // Validación opcional de secreto compartido configurado en Script Properties
+    const expectedSecret = PropertiesService.getScriptProperties().getProperty('GOOGLE_SCRIPT_SECRET');
+    if (expectedSecret && data.secret !== expectedSecret) {
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          success: false,
+          message: 'No autorizado'
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     
     // Validar que los datos requeridos estén presentes
     if (!data.name || !data.email || !data.message) {
@@ -25,7 +50,7 @@ function doPost(e) {
     }
     
     // Abrir la hoja de cálculo
-    const sheet = SpreadsheetApp.openById(SHEET_ID).getActiveSheet();
+    const sheet = getTargetSheet();
     
     // Crear timestamp
     const timestamp = new Date();
@@ -78,7 +103,7 @@ function doGet(e) {
  * Función para configurar los headers CORS
  */
 function setupSheet() {
-  const sheet = SpreadsheetApp.openById(SHEET_ID).getActiveSheet();
+  const sheet = getTargetSheet();
   
   // Verificar si ya existen headers
   const headers = sheet.getRange(1, 1, 1, 5).getValues()[0];

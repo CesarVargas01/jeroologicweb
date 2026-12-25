@@ -2,9 +2,20 @@
  * Configuración de APIs y endpoints externos
  */
 
-// URL de Google Apps Script Web App
-// IMPORTANTE: Reemplaza esta URL con la tuya después de desplegar el script
-export const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby90rr4ucKj7CoxKUu0OdTXh0nVXGfTD3trZGKoQg0PapzyRjpXaOT_yuilXO58iFSEGQ/exec';
+// Orígenes permitidos para CORS
+export const ALLOWED_ORIGINS = [
+  'https://jeroologic.com',
+  'https://www.jeroologic.com',
+] as const;
+
+// Lectura segura desde variables de entorno (Vercel / Astro)
+export function getGoogleScriptUrl(): string {
+  return process.env.GOOGLE_SCRIPT_URL || import.meta.env.GOOGLE_SCRIPT_URL || '';
+}
+
+export function getGoogleScriptSecret(): string {
+  return process.env.GOOGLE_SCRIPT_SECRET || import.meta.env.GOOGLE_SCRIPT_SECRET || '';
+}
 
 // Configuración de rate limiting
 export const RATE_LIMIT_CONFIG = {
