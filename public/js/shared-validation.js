@@ -14,7 +14,7 @@ const VALIDATION_RULES = {
   },
   email: {
     maxLength: 100,
-    required: true,
+    required: false,
     pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   },
   company: {
@@ -107,9 +107,11 @@ class FormValidator {
     const nameValidation = this.validateTextLength(data.name, 'El nombre', VALIDATION_RULES.name);
     if (!nameValidation.isValid) return nameValidation;
 
-    // Validar email
-    const emailValidation = this.validateEmail(data.email);
-    if (!emailValidation.isValid) return emailValidation;
+    // Validar email (opcional)
+    if (data.email) {
+      const emailValidation = this.validateEmail(data.email);
+      if (!emailValidation.isValid) return emailValidation;
+    }
 
     // Validar empresa (opcional)
     if (data.company) {

@@ -28,25 +28,20 @@ class FormManager {
   }
 
   /**
-   * Maneja el envío del formulario con validación y estados de carga
+   * Maneja el envío del formulario validando y abriendo WhatsApp con el mensaje prellenado
    * @param {HTMLFormElement} form - El formulario a procesar
    */
-  async handleFormSubmission(form) {
+  handleFormSubmission(form) {
     // Prevenir envíos muy rápidos (anti-spam básico)
     const now = Date.now();
     if (this.lastSubmitTime && (now - this.lastSubmitTime) < 3000) {
       this.showNotification('Por favor espera un momento antes de enviar otro mensaje.', 'warning');
       return;
     }
-    this.lastSubmitTime = now;
-    const submitButton = form.querySelector('button[type="submit"]');
-    if (!submitButton) return;
 
-    const originalButtonText = submitButton.innerHTML;
-    
     // Get form data
     const formData = this.getFormData(form);
-    
+
     // Validate form data
     const validation = this.validateFormData(formData);
     if (!validation.isValid) {
@@ -54,52 +49,45 @@ class FormManager {
       return;
     }
 
-    // Show enhanced loading state
-    submitButton.disabled = true;
-    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Enviando mensaje...';
-    submitButton.classList.add('opacity-75', 'cursor-not-allowed');
+    this.lastSubmitTime = now;
 
-    try {
-      const response = await fetch('/api/submit-form', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Requested-With': 'XMLHttpRequest'
-        },
-        body: JSON.stringify(formData),
-      });
+    // Construir mensaje claro en español para WhatsApp
+    const text = this.buildWhatsAppMessage(formData);
+    const whatsappUrl = `https://wa.me/573208718037?text=${encodeURIComponent(text)}`;
 
-      const result = await response.json();
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-      if (response.ok) {
-        // Mensaje de éxito personalizado y claro
-        const successMessage = result.message || 
-          `¡Perfecto, ${formData.name}! Tu mensaje ha sido enviado exitosamente.`;
-        
-        this.showNotification(successMessage, 'success');
-        
-        // Reset form after showing success message
-        form.reset();
-        
-        // Optional: Scroll to top to ensure user sees the notification
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        this.showNotification(
-          `Error: ${result.message || 'No se pudo enviar el mensaje.'}`,
-          'error'
-        );
-      }
-    } catch (error) {
-      console.error('Error al enviar el formulario:', error);
-      this.handleNetworkError(error);
-    } finally {
-      // Reset button state with smooth transition
-      setTimeout(() => {
-        submitButton.disabled = false;
-        submitButton.innerHTML = originalButtonText;
-        submitButton.classList.remove('opacity-75', 'cursor-not-allowed');
-      }, 500); // Small delay to show success state
+    this.showNotification(
+      `¡Listo, ${formData.name}! Se abrió WhatsApp con tu mensaje listo para enviar.`,
+      'success'
+    );
+
+    form.reset();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /**
+   * Construye el texto del mensaje para WhatsApp
+   * @param {Object} formData - Datos del formulario
+   * @returns {string} Mensaje formateado en español
+   */
+  buildWhatsAppMessage(formData) {
+    const lines = [
+      'Hola Jeroo Logic, me gustaría consultar sobre un proyecto:',
+      '',
+      `Nombre: ${formData.name}`
+    ];
+
+    if (formData.email) {
+      lines.push(`Email: ${formData.email}`);
     }
+
+    if (formData.company) {
+      lines.push(`Empresa: ${formData.company}`);
+    }
+
+    lines.push(`Mensaje: ${formData.message}`);
+    return lines.join('\n');
   }
 
   /**
@@ -147,17 +135,13 @@ class FormManager {
       return { isValid: false, message: 'El nombre es requerido.' };
     }
     
-    if (!data.email) {
-      return { isValid: false, message: 'El email es requerido.' };
-    }
-    
     if (!data.message) {
       return { isValid: false, message: 'El mensaje es requerido.' };
     }
 
-    // Email format validation
+    // Email format validation (optional)
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(data.email)) {
+    if (data.email && !emailRegex.test(data.email)) {
       return { isValid: false, message: 'Por favor ingresa un email válido.' };
     }
 
