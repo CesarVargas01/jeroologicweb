@@ -1,0 +1,973 @@
+---
+export const prerender = true;
+
+import Layout from '../layouts/Layout.astro';
+
+const WHATSAPP_NUMBER = '573042131248';
+const WHATSAPP_DEFAULT_URL =
+  'https://wa.me/573042131248?text=Hola%2C%20quisiera%20agendar%20una%20demo%20y%20cotizar%20VotaSoft%20para%20la%20asamblea%20de%20nuestra%20copropiedad.';
+const BROCHURE_URL = '/votasoft/Brochure_Comercial_VotaSoft.pdf';
+
+const heroMetrics = [
+  { value: 'Hasta 50%', label: 'Menos duración de asamblea' },
+  { value: '600+ unidades', label: 'Simultáneas sin caídas' },
+  { value: '100% exactitud', label: 'En cálculo de coeficientes' },
+  { value: 'Acta al cierre', label: 'Lista en Word y PDF' },
+];
+
+const comparisons = [
+  {
+    beforeTitle: 'Filas de 1 hora y enlaces reenviados',
+    beforeDesc:
+      'Largas esperas en la entrada y asistentes desde casa intentando registrarse como presenciales.',
+    afterTitle: 'QR dinámico de ingreso y de cierre',
+    afterDesc:
+      'Acreditación ágil en segundos con QR rotativo de ingreso y de cierre que valida presencia real e impide registros presenciales desde casa.',
+  },
+  {
+    beforeTitle: 'Peleas por poderes repetidos o fuera de estatutos',
+    beforeDesc:
+      'Discusiones en mesa directiva por límites de representación o poderes duplicados.',
+    afterTitle: 'Control automático de poderes',
+    afterDesc:
+      'Aplica automáticamente el límite de poderes del reglamento interno de su copropiedad sin excepciones.',
+  },
+  {
+    beforeTitle: 'Conteos eternos y errores de coeficiente',
+    beforeDesc:
+      'Horas sumando papeletas a mano con riesgo de equivocaciones e impugnaciones posteriores.',
+    afterTitle: 'Celular y papeleta unificados con validación legal',
+    afterDesc:
+      'Pondera coeficientes en vivo integrando celular y papeleta física, con validación automática de Mayoría Ordinaria (Art. 45) y Calificada del 70% (Art. 46), además de votaciones independientes por sector Residencial / Comercial.',
+  },
+  {
+    beforeTitle: 'Semanas esperando el acta oficial',
+    beforeDesc:
+      'Retrasos para publicar decisiones, registrar el nuevo consejo o responder a la revisoría.',
+    afterTitle: 'Acta en Word y PDF al cierre',
+    afterDesc:
+      'Entregables completos al finalizar la jornada con protección de datos personales Ley 1581.',
+  },
+  {
+    beforeTitle: 'Asistentes que se registran y se retiran antes del cierre',
+    beforeDesc:
+      'El quórum se desintegra sin que la mesa lo note, poniendo en riesgo la validez de las decisiones y dejando al Consejo sin pruebas de permanencia.',
+    afterTitle: 'Control de salidas, alerta del 50% y Quórum de Cierre en 3 canales',
+    afterDesc:
+      'Registro ágil de retiros (Check-out), alerta preventiva si el quórum baja del 50% y certificación final de permanencia mediante QR rotativo en salón, PIN virtual y validación en mesa.',
+  },
+];
+
+const galleryTabs = [
+  {
+    id: 'cabina',
+    label: 'Cabina móvil del propietario',
+    shortLabel: 'Cabina móvil',
+    image: '/votasoft/screens/01-cabina-movil.png',
+    alt: 'Cabina móvil del propietario en Conjunto Residencial Los Pinos con VotaSoft',
+    caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Votación clara desde cualquier celular',
+    bullets: [
+      {
+        role: 'Propietario',
+        text: 'Botones grandes, alto contraste y acceso inmediato sin descargar aplicaciones ni recordar contraseñas.',
+      },
+      {
+        role: 'Consejo',
+        text: 'Confirmación instantánea de voto recibido y representación de poderes visible con total transparencia.',
+      },
+      {
+        role: 'Administrador',
+        text: 'Menos interrupciones por dudas técnicas y participación fluida incluso en horas pico.',
+      },
+    ],
+  },
+  {
+    id: 'resultados',
+    label: 'Proyección de resultados en vivo',
+    shortLabel: 'Resultados en vivo',
+    image: '/votasoft/screens/02-resultados-vivo.png',
+    alt: 'Pantalla de proyección de resultados en vivo de Conjunto Residencial Los Pinos',
+    caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Quórum en sala y resultados certificados en pantalla gigante',
+    bullets: [
+      {
+        role: 'Propietario',
+        text: 'Visualiza en segundos el Quórum en sala, la participación en el punto y los resultados ponderados por coeficiente.',
+      },
+      {
+        role: 'Consejo',
+        text: 'Sello automático de Aprobada / No Aprobada conforme a los Art. 45 y 46 de la Ley 675, sin recuentos manuales ni sospechas.',
+      },
+      {
+        role: 'Administrador',
+        text: 'Soporte inmediato para mayorías ordinarias, calificadas del 70% y votaciones independientes por sector Residencial y Comercial.',
+      },
+    ],
+  },
+  {
+    id: 'puerta',
+    label: 'Ingreso y cierre blindado con QR dinámico',
+    shortLabel: 'QR ingreso y cierre',
+    image: '/votasoft/screens/03-puerta-qr.png',
+    alt: 'Control de ingreso y cierre presencial con código QR dinámico en Conjunto Residencial Los Pinos',
+    caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Motor rotativo para ingreso sin filas y Quórum de Cierre',
+    bullets: [
+      {
+        role: 'Propietario',
+        text: 'Escanea en puerta para acreditarse en segundos y vuelve a validar su permanencia al cierre sin filas ni planillas.',
+      },
+      {
+        role: 'Consejo',
+        text: 'El mismo motor rotativo certifica tanto el ingreso como el Quórum de Cierre, impidiendo reenvíos por WhatsApp.',
+      },
+      {
+        role: 'Administrador',
+        text: 'Registro exacto de quórum en tiempo real, diferenciando asistentes presenciales, virtuales, poderes y permanencia final.',
+      },
+    ],
+  },
+  {
+    id: 'control',
+    label: 'Control operativo y moderación',
+    shortLabel: 'Control operativo',
+    image: '/votasoft/screens/04-control-asamblea.png',
+    alt: 'Panel de control operativo y moderación de asamblea en Conjunto Residencial Los Pinos',
+    caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Orden del día y moderación centralizada',
+    bullets: [
+      {
+        role: 'Propietario',
+        text: 'Turnos de palabra ordenados y tiempos equitativos tanto para quienes están en salón como en casa.',
+      },
+      {
+        role: 'Consejo',
+        text: 'Reloj visible en pantalla, visibilidad constante del quórum vigente, control del orden del día y elección clara de Consejo y Comité.',
+      },
+      {
+        role: 'Administrador',
+        text: 'Trazabilidad completa de cada punto votado, cierre certificado de la jornada y generación inmediata de reportes oficiales.',
+      },
+    ],
+  },
+];
+
+const timelineSteps = [
+  {
+    step: '01',
+    timing: '48 h antes',
+    title: 'Alistamiento y validación',
+    desc: 'Cargamos coeficientes, unidades, reglas de poderes de su reglamento y realizamos prueba guiada con la administración.',
+  },
+  {
+    step: '02',
+    timing: 'Durante la asamblea',
+    title: 'Acompañamiento total en vivo',
+    desc: 'Acreditación ágil con QR dinámico, soporte a adultos mayores con papeleta física unificada y proyección de resultados al instante.',
+  },
+  {
+    step: '03',
+    timing: 'Al cierre',
+    title: 'Entrega oficial inmediata',
+    desc: 'Al terminar el último punto recibe el paquete completo de documentos listos para firma, archivo y respaldo legal.',
+  },
+];
+
+const deliverables = [
+  'Acta oficial estructurada en formato Word editable y PDF.',
+  'Listado certificado de asistencia, quórum por coeficiente y poderes validados.',
+  'Informe detallado de resultados por cada punto del orden del día.',
+  'Trazabilidad de respaldo con tratamiento de datos conforme a la Ley 1581.',
+  'Reporte confidencial de permanencia y Quórum de Cierre (ingresos, salidas, participación y cierre verificado) bajo Ley 1581, como soporte objetivo para el RPH.',
+];
+
+const modalities = [
+  {
+    name: 'Virtual o Mixta (Autogestión Asistida)',
+    badge: 'Flexible',
+    featured: false,
+    ideal: 'Ideal para copropiedades con equipo administrativo que desean respaldo remoto experto.',
+    features: [
+      'Alistamiento previo de coeficientes y reglamento de poderes.',
+      'Capacitación corta para administración y mesa directiva.',
+      'Acompañamiento remoto en vivo durante toda la asamblea.',
+      'Acta en Word/PDF y paquete completo de entregables al cierre.',
+    ],
+    whatsappText:
+      'Hola, quisiera cotizar la modalidad Virtual o Mixta (Autogestión Asistida) de VotaSoft para nuestra copropiedad.',
+  },
+  {
+    name: 'Servicio Integral "Llave en Mano"',
+    badge: 'Más elegida · Todo Incluido',
+    featured: true,
+    ideal: 'Nosotros nos encargamos de toda la operación para que el administrador y el consejo lideren con tranquilidad.',
+    features: [
+      'Operación integral en sitio o híbrida con equipo especializado.',
+      'Acreditación rápida con QR dinámico y control estricto de poderes.',
+      'Atención inclusiva para adultos mayores (celular + papeleta física unificada).',
+      'Proyección en vivo de quórum, turnos de palabra y resultados.',
+      'Acta oficial y reportes certificados entregados al cierre.',
+    ],
+    whatsappText:
+      'Hola, quisiera cotizar el Servicio Integral "Llave en Mano" (Todo Incluido) de VotaSoft para nuestra asamblea.',
+  },
+  {
+    name: 'Plan Multi-Conjunto',
+    badge: 'Administradores y Firmas',
+    featured: false,
+    ideal: 'Diseñado para administradores de propiedad horizontal y empresas que gestionan múltiples copropiedades.',
+    features: [
+      'Tarifa preferencial por volumen de asambleas al año.',
+      'Agenda prioritaria en temporada alta (febrero a abril).',
+      'Estandarización de actas, reportes y cumplimiento Ley 675 y Ley 1581.',
+      'Asesor asignado para todas sus copropiedades.',
+    ],
+    whatsappText:
+      'Hola, administro varias copropiedades y quisiera cotizar el Plan Multi-Conjunto de VotaSoft.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Los adultos mayores o personas sin celular inteligente pueden votar?',
+    answer:
+      'Sí, 100%. Quienes tienen celular votan en segundos sin instalar aplicaciones ni crear contraseñas. Para adultos mayores o personas sin teléfono inteligente, incluimos papeleta física que nuestro equipo registra al instante para que su coeficiente sume en tiempo real junto con los demás votos.',
+  },
+  {
+    question: '¿Cómo evitan que alguien desde casa se registre como presencial o exceda el límite de poderes?',
+    answer:
+      'En la entrada física proyectamos un código QR dinámico que se renueva periódicamente, impidiendo que un enlace o foto enviada por chat sirva para marcar presencia en salón. Además, la plataforma aplica de forma automática el tope máximo de poderes definido en los estatutos de su copropiedad.',
+  },
+  {
+    question: '¿Sirve para conjuntos grandes de 400 a 600+ unidades y centros comerciales?',
+    answer:
+      'Sí. VotaSoft está diseñado para operar sin caídas en copropiedades grandes de 400, 600 o más unidades, edificios corporativos y centros comerciales, manejando múltiples torres, locales, garajes y coeficientes complejos con total exactitud.',
+  },
+  {
+    question: '¿Cumple con la Ley 675 de Propiedad Horizontal y la Ley 1581 de datos personales?',
+    answer:
+      'Sí. Calcula quórum deliberatorio y decisorio, mayorías simples y calificadas conforme a la Ley 675, y protege la información personal de los copropietarios bajo principios de privacidad y minimización exigidos por la Ley 1581 en Colombia.',
+  },
+  {
+    question: '¿Cuánto tiempo antes de la asamblea debemos contratar?',
+    answer:
+      'Recomendamos reservar al menos 5 a 7 días antes para asegurar disponibilidad de fecha en temporada alta; sin embargo, nuestro alistamiento operativo toma solo 48 horas una vez nos comparten el listado de unidades, coeficientes y el orden del día.',
+  },
+  {
+    question: '¿Qué documentos entregan al terminar la asamblea?',
+    answer:
+      'Al cierre de la jornada recibe el paquete completo: acta oficial en Word editable y PDF, listado certificado de asistencia y poderes, informe detallado de cada votación ponderada por coeficiente, soporte de trazabilidad para Revisoría Fiscal y el Reporte Confidencial de Permanencia y Quórum de Cierre.',
+  },
+  {
+    question: '¿Qué pasa si varios propietarios se registran y se retiran antes de terminar la asamblea?',
+    answer:
+      'VotaSoft registra salidas anticipadas (Check-out) descontando ese coeficiente en vivo y emite una alerta preventiva si el quórum en sala cae por debajo del 50% (Art. 45 Ley 675). Al finalizar, activa la Verificación de Quórum de Cierre en 3 canales (QR rotativo en salón para presenciales, PIN en pantalla para virtuales y confirmación en mesa para papeleta física) y entrega un Reporte Privado de Permanencia como respaldo objetivo para el Consejo, respetando el debido proceso del reglamento y la Ley 1581.',
+  },
+];
+---
+
+<Layout
+  title="VotaSoft by Jeroologic — Plataforma de Asambleas de Propiedad Horizontal en Colombia"
+  description="Termine su asamblea de propiedad horizontal en la mitad de tiempo, sin filas y con respaldo Ley 675 y Ley 1581. Votación presencial, virtual y mixta con validación automática de mayorías y Quórum de Cierre certificado."
+  image="/votasoft/screens/02-resultados-vivo.png"
+  hideFloatingWhatsApp={true}
+>
+  <!-- 1. HERO PRINCIPAL -->
+  <section class="relative overflow-hidden bg-[#0f172a] text-white pt-28 pb-16 lg:pt-32 lg:pb-24">
+    <div
+      class="pointer-events-none absolute inset-0 opacity-25"
+      style="background: radial-gradient(circle at 20% 20%, #10b981 0%, transparent 45%), radial-gradient(circle at 85% 30%, #059669 0%, transparent 40%);"
+    >
+    </div>
+
+    <div class="relative w-full max-w-screen-xl mx-auto px-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Columna izquierda -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <span
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 mb-6"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+            Propiedad Horizontal Colombia · Ley 675 &amp; Ley 1581
+          </span>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white mb-5">
+            Termine su Asamblea en la mitad de tiempo, sin filas y con respaldo total ante impugnaciones.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+            La plataforma integral para asambleas presenciales, virtuales y mixtas de edificios, conjuntos de casas y centros comerciales, con validación automática de mayorías legales, votaciones por sector y Quórum de Cierre certificado.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a
+              href={WHATSAPP_DEFAULT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 bg-[#059669] hover:bg-[#10b981] text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg shadow-emerald-950/40 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <i class="fab fa-whatsapp text-xl"></i>
+              Agendar demo gratuita (10 min)
+            </a>
+            <a
+              href={BROCHURE_URL}
+              download="Brochure_Comercial_VotaSoft.pdf"
+              class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <svg class="w-5 h-5 text-[#10b981]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Descargar Brochure PDF
+            </a>
+          </div>
+
+          <p class="mt-5 text-xs sm:text-sm text-slate-400">
+            Atención comercial directa: <a href={WHATSAPP_DEFAULT_URL} target="_blank" rel="noopener noreferrer" class="text-[#10b981] hover:underline font-medium">+57 304 213 1248</a> · <a href="mailto:votasoft@jeroologic.com" class="text-slate-300 hover:text-white underline">votasoft@jeroologic.com</a>
+          </p>
+        </div>
+
+        <!-- Columna derecha: Composición visual real -->
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-xl pb-8 sm:pb-12">
+            <!-- Pantalla principal de resultados en vivo -->
+            <div class="rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 shadow-2xl">
+              <div class="flex items-center gap-2 px-4 py-2.5 bg-slate-800/90 border-b border-slate-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>
+                <span class="ml-2 text-xs text-slate-300 font-medium truncate">
+                  VotaSoft by Jeroologic · Proyección en vivo
+                </span>
+              </div>
+              <img
+                src="/votasoft/screens/02-resultados-vivo.png"
+                alt="Proyección de resultados en vivo con VotaSoft en asamblea de propiedad horizontal"
+                width="1200"
+                height="750"
+                class="w-full h-auto block"
+                fetchpriority="high"
+              />
+            </div>
+
+            <!-- Marco de celular superpuesto con la cabina móvil -->
+            <div class="w-[34%] sm:w-[32%] absolute -bottom-2 -left-2 sm:-left-5 rounded-[22px] p-1.5 bg-slate-950 border-2 border-slate-600 shadow-2xl ring-4 ring-[#059669]/25">
+              <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto mb-1.5"></div>
+              <div class="rounded-[16px] overflow-hidden bg-slate-900">
+                <img
+                  src="/votasoft/screens/01-cabina-movil.png"
+                  alt="Cabina móvil del propietario para votar desde el celular con VotaSoft"
+                  width="420"
+                  height="840"
+                  class="w-full h-auto block"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Franja de 4 métricas clave -->
+      <div class="mt-14 pt-8 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        {heroMetrics.map((metric) => (
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 sm:p-5 text-center">
+            <div class="text-xl sm:text-2xl font-bold text-[#10b981]">{metric.value}</div>
+            <div class="text-xs sm:text-sm text-slate-300 mt-1">{metric.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COMPARATIVA ANTES VS. CON VOTASOFT -->
+  <section class="py-20 bg-white dark:bg-dark" id="comparativa">
+    <div class="w-full max-w-screen-xl mx-auto px-5">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-sm font-semibold uppercase tracking-wider text-[#059669] dark:text-[#10b981]">
+          Adiós al desgaste de cada año
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light mt-2 mb-4">
+          Antes vs. Con VotaSoft
+        </h2>
+        <p class="text-gray dark:text-slate-300">
+          Resolvemos los cinco dolores que más alargan las asambleas y generan reclamos ante el Consejo y la Revisoría Fiscal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {comparisons.map((item, idx) => (
+          <div
+            class:list={[
+              'rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-lg transition-shadow bg-white dark:bg-slate-900/60',
+              idx === 4 && 'md:col-span-2 grid grid-cols-1 md:grid-cols-2',
+            ]}
+          >
+            <div
+              class:list={[
+                'p-6 bg-rose-50/70 dark:bg-rose-950/20 border-slate-200 dark:border-slate-800',
+                idx === 4 ? 'border-b md:border-b-0 md:border-r' : 'border-b',
+              ]}
+            >
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 flex-shrink-0 w-7 h-7 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 flex items-center justify-center font-bold text-sm">
+                  ✕
+                </span>
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wide text-rose-600 dark:text-rose-400">
+                    Antes · Dolor #{idx + 1}
+                  </div>
+                  <h3 class="text-lg font-bold text-dark dark:text-light mt-0.5">{item.beforeTitle}</h3>
+                  <p class="text-sm text-gray dark:text-slate-300 mt-1">{item.beforeDesc}</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 bg-emerald-50/60 dark:bg-emerald-950/20">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 flex-shrink-0 w-7 h-7 rounded-full bg-[#059669] text-white flex items-center justify-center font-bold text-sm">
+                  ✓
+                </span>
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wide text-[#059669] dark:text-[#10b981]">
+                    Con VotaSoft
+                  </div>
+                  <h3 class="text-lg font-bold text-dark dark:text-light mt-0.5">{item.afterTitle}</h3>
+                  <p class="text-sm text-gray dark:text-slate-300 mt-1">{item.afterDesc}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GALERÍA INTERACTIVA DE PANTALLAS REALES -->
+  <section class="py-20 bg-slate-50 dark:bg-[#0f172a]" id="galeria">
+    <div class="w-full max-w-screen-xl mx-auto px-5">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-sm font-semibold uppercase tracking-wider text-[#059669] dark:text-[#10b981]">
+          Experiencia real · Conjunto Residencial Los Pinos
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light mt-2 mb-4">
+          Así se vive una asamblea con VotaSoft
+        </h2>
+        <p class="text-gray dark:text-slate-300">
+          Explore cada etapa de la jornada con pantallas reales diseñadas para que cualquier copropietario participe sin complicaciones.
+        </p>
+      </div>
+
+      <!-- Selector de pestañas -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" role="tablist" aria-label="Pantallas reales de VotaSoft">
+        {galleryTabs.map((tab, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${tab.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${tab.id}`}
+            data-gallery-tab={tab.id}
+            class:list={[
+              'px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border cursor-pointer',
+              index === 0
+                ? 'bg-[#059669] text-white border-[#059669] shadow-md'
+                : 'bg-white dark:bg-slate-800 text-dark dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-[#059669]',
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Paneles de la galería -->
+      {galleryTabs.map((tab, index) => (
+        <div
+          id={`panel-${tab.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${tab.id}`}
+          data-gallery-panel={tab.id}
+          class:list={[
+            'grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg',
+            index !== 0 && 'hidden',
+          ]}
+        >
+          <div class="lg:col-span-7">
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 shadow-md">
+              <img
+                src={tab.image}
+                alt={tab.alt}
+                loading="lazy"
+                class="w-full max-h-[460px] object-contain mx-auto block"
+              />
+            </div>
+            <p class="text-xs text-center text-gray dark:text-slate-400 mt-3">{tab.caption}</p>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <h3 class="text-2xl font-bold text-dark dark:text-light">{tab.label}</h3>
+            <ul class="space-y-4">
+              {tab.bullets.map((bullet) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#059669]/15 text-[#059669] dark:text-[#10b981] flex items-center justify-center text-xs font-bold">
+                    ✓
+                  </span>
+                  <div class="text-sm sm:text-base text-gray dark:text-slate-300">
+                    <strong class="text-dark dark:text-white">{bullet.role}:</strong> {bullet.text}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div class="pt-2">
+              <a
+                href={WHATSAPP_DEFAULT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-[#059669] dark:text-[#10b981] hover:underline"
+              >
+                Ver esta pantalla en vivo en una demo de 10 min →
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. EXPERIENCIA POR ROL -->
+  <section class="py-20 bg-white dark:bg-dark" id="roles">
+    <div class="w-full max-w-screen-xl mx-auto px-5">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-sm font-semibold uppercase tracking-wider text-[#059669] dark:text-[#10b981]">
+          Diseñado para cada actor de la copropiedad
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light mt-2 mb-4">
+          Tranquilidad para todos los roles
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Rol 1 -->
+        <div class="rounded-2xl p-8 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-xl bg-[#059669]/15 text-[#059669] dark:text-[#10b981] flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-dark dark:text-light mb-3">Propietarios y Adultos Mayores</h3>
+          <p class="text-sm sm:text-base text-gray dark:text-slate-300 leading-relaxed">
+            Votación clara desde el navegador del celular, sin descargar aplicaciones ni recordar contraseñas. Quienes prefieran papel cuentan con papeleta física incluida e integrada al conteo en tiempo real.
+          </p>
+        </div>
+
+        <!-- Rol 2 -->
+        <div class="rounded-2xl p-8 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-xl bg-[#059669]/15 text-[#059669] dark:text-[#10b981] flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-dark dark:text-light mb-3">Consejo y Mesa Directiva</h3>
+          <p class="text-sm sm:text-base text-gray dark:text-slate-300 leading-relaxed">
+            Turnos de palabra equilibrados entre asistentes presenciales y virtuales, reloj visible, votaciones independientes por sector (Residencial / Comercial), elección automática de Consejo y Comité, y certificación de los 3 quórums de la jornada (inicial, por votación y de cierre).
+          </p>
+        </div>
+
+        <!-- Rol 3 -->
+        <div class="rounded-2xl p-8 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-xl bg-[#059669]/15 text-[#059669] dark:text-[#10b981] flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-dark dark:text-light mb-3">Administración y Revisoría Fiscal</h3>
+          <p class="text-sm sm:text-base text-gray dark:text-slate-300 leading-relaxed">
+            Trazabilidad completa de poderes, votaciones independientes por sector (Residencial / Comercial) y certificación de los 3 quórums de la jornada (inicial, por votación y de cierre) bajo Ley 675 y Ley 1581.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CÓMO TRABAJAMOS EN 3 PASOS + ENTREGABLES -->
+  <section class="py-20 bg-slate-50 dark:bg-[#0f172a]" id="proceso">
+    <div class="w-full max-w-screen-xl mx-auto px-5">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-sm font-semibold uppercase tracking-wider text-[#059669] dark:text-[#10b981]">
+          Acompañamiento de principio a fin
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light mt-2 mb-4">
+          Cómo trabajamos en 3 pasos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        {timelineSteps.map((item) => (
+          <div class="relative rounded-2xl p-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#059669]/15 text-[#059669] dark:text-[#10b981]">
+                {item.timing}
+              </span>
+              <span class="text-3xl font-extrabold text-slate-200 dark:text-slate-700">{item.step}</span>
+            </div>
+            <h3 class="text-xl font-bold text-dark dark:text-light mb-2">{item.title}</h3>
+            <p class="text-sm sm:text-base text-gray dark:text-slate-300 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Paquete de entregables -->
+      <div class="rounded-2xl p-7 sm:p-9 bg-[#0f172a] dark:bg-slate-900 text-white border border-emerald-500/30 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#10b981]">
+              Paquete de entregables al cierre
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold mt-2 mb-3">
+              5 documentos oficiales listos al terminar la asamblea
+            </h3>
+            <p class="text-sm sm:text-base text-slate-300">
+              Sin esperas de semanas ni transcripciones interminables. Todo organizado para la firma del presidente, secretario y comité verificador.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {deliverables.map((doc, idx) => (
+              <div
+                class:list={[
+                  'flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10',
+                  idx === 4 && 'sm:col-span-2 border-emerald-500/30 bg-emerald-500/10',
+                ]}
+              >
+                <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-[#10b981] text-slate-950 flex items-center justify-center text-xs font-extrabold">
+                  ✓
+                </span>
+                <p class="text-sm text-slate-200">{doc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MODALIDADES DE CONTRATACIÓN -->
+  <section class="py-20 bg-white dark:bg-dark" id="modalidades">
+    <div class="w-full max-w-screen-xl mx-auto px-5">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-sm font-semibold uppercase tracking-wider text-[#059669] dark:text-[#10b981]">
+          Planes a la medida de su copropiedad
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light mt-2 mb-4">
+          3 Modalidades de Contratación
+        </h2>
+        <p class="text-gray dark:text-slate-300">
+          Elija el nivel de acompañamiento ideal según el tamaño y modalidad de su asamblea.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        {modalities.map((plan) => (
+          <div
+            class:list={[
+              'rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300',
+              plan.featured
+                ? 'bg-[#0f172a] text-white border-2 border-[#10b981] shadow-2xl lg:-translate-y-2'
+                : 'bg-slate-50 dark:bg-slate-900/70 text-dark dark:text-light border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg',
+            ]}
+          >
+            <div>
+              <span
+                class:list={[
+                  'inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4',
+                  plan.featured
+                    ? 'bg-[#10b981] text-slate-950'
+                    : 'bg-[#059669]/15 text-[#059669] dark:text-[#10b981]',
+                ]}
+              >
+                {plan.badge}
+              </span>
+              <h3 class="text-2xl font-bold mb-3">{plan.name}</h3>
+              <p class:list={['text-sm mb-6', plan.featured ? 'text-slate-300' : 'text-gray dark:text-slate-300']}>
+                {plan.ideal}
+              </p>
+
+              <ul class="space-y-3 mb-8">
+                {plan.features.map((feat) => (
+                  <li class="flex items-start gap-2.5 text-sm">
+                    <span class="mt-0.5 flex-shrink-0 text-[#10b981] font-bold">✓</span>
+                    <span class={plan.featured ? 'text-slate-200' : 'text-gray dark:text-slate-300'}>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(plan.whatsappText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                'w-full inline-flex items-center justify-center gap-2 font-semibold px-6 py-3.5 rounded-xl transition-all duration-300',
+                plan.featured
+                  ? 'bg-[#059669] hover:bg-[#10b981] text-white shadow-lg'
+                  : 'bg-white dark:bg-slate-800 hover:bg-[#059669] hover:text-white text-dark dark:text-white border border-slate-300 dark:border-slate-700',
+              ]}
+            >
+              <i class="fab fa-whatsapp text-lg"></i>
+              Cotizar esta modalidad
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PREGUNTAS FRECUENTES (ACORDEÓN INTERACTIVO) -->
+  <section class="py-20 bg-slate-50 dark:bg-[#0f172a]" id="faq">
+    <div class="w-full max-w-4xl mx-auto px-5">
+      <div class="text-center mb-12">
+        <span class="text-sm font-semibold uppercase tracking-wider text-[#059669] dark:text-[#10b981]">
+          Respuestas claras antes de decidir
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light mt-2">
+          Preguntas Frecuentes
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq, idx) => (
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+            <button
+              type="button"
+              data-faq-trigger
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              aria-controls={`faq-answer-${idx}`}
+              class="w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-semibold text-dark dark:text-light hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+            >
+              <span class="text-base sm:text-lg">{faq.question}</span>
+              <svg
+                data-faq-icon
+                class:list={[
+                  'w-5 h-5 flex-shrink-0 text-[#059669] dark:text-[#10b981] transition-transform duration-200',
+                  idx === 0 && 'rotate-180',
+                ]}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              id={`faq-answer-${idx}`}
+              data-faq-content
+              class:list={['px-6 pb-5 text-sm sm:text-base text-gray dark:text-slate-300 leading-relaxed', idx !== 0 && 'hidden']}
+            >
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. BLOQUE FINAL DE CIERRE + MINI-COTIZADOR SIN BACKEND -->
+  <section class="py-20 bg-[#0f172a] text-white" id="cotizar">
+    <div class="w-full max-w-screen-xl mx-auto px-5">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/60 border border-emerald-500/30 p-7 sm:p-12 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#10b981]/20 text-[#10b981] mb-4">
+              Cotización rápida sin compromiso
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
+              Asegure la fecha de su próxima asamblea con VotaSoft
+            </h2>
+            <p class="text-slate-300 text-base mb-6 leading-relaxed">
+              Seleccione las características de su copropiedad y reciba una propuesta clara por WhatsApp en menos de 5 minutos, o descargue el brochure para compartirlo con su Consejo de Administración.
+            </p>
+            <div class="flex flex-wrap gap-4 items-center">
+              <a
+                href={BROCHURE_URL}
+                download="Brochure_Comercial_VotaSoft.pdf"
+                class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-5 py-3 rounded-xl transition-colors text-sm"
+              >
+                <svg class="w-5 h-5 text-[#10b981]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Descargar Brochure Comercial (PDF)
+              </a>
+              <a
+                href="mailto:votasoft@jeroologic.com"
+                class="text-sm text-slate-300 hover:text-[#10b981] underline"
+              >
+                votasoft@jeroologic.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Mini-cotizador interactivo -->
+          <div class="lg:col-span-6">
+            <form
+              id="votasoftQuoterForm"
+              class="rounded-2xl bg-slate-950/70 border border-slate-700/80 p-6 sm:p-8 space-y-5"
+            >
+              <div>
+                <label for="vs-units" class="block text-sm font-medium text-slate-200 mb-2">
+                  Número aproximado de unidades
+                </label>
+                <select
+                  id="vs-units"
+                  class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:border-[#10b981]"
+                >
+                  <option value="Menos de 80 unidades">Menos de 80 unidades</option>
+                  <option value="80 a 200 unidades" selected>80 a 200 unidades</option>
+                  <option value="200 a 400 unidades">200 a 400 unidades</option>
+                  <option value="400 a 600+ unidades">400 a 600+ unidades</option>
+                  <option value="Centro comercial o múltiples copropiedades">Centro comercial o múltiples copropiedades</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="vs-modality" class="block text-sm font-medium text-slate-200 mb-2">
+                  Modalidad de interés
+                </label>
+                <select
+                  id="vs-modality"
+                  class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:border-[#10b981]"
+                >
+                  <option value='Servicio Integral "Llave en Mano" (Todo Incluido)' selected>
+                    Servicio Integral "Llave en Mano" (Más elegida)
+                  </option>
+                  <option value="Virtual o Mixta (Autogestión Asistida)">
+                    Virtual o Mixta (Autogestión Asistida)
+                  </option>
+                  <option value="Plan Multi-Conjunto">
+                    Plan Multi-Conjunto
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label for="vs-month" class="block text-sm font-medium text-slate-200 mb-2">
+                  Mes estimado de la asamblea
+                </label>
+                <select
+                  id="vs-month"
+                  class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:border-[#10b981]"
+                >
+                  <option value="Este mes / Próximas semanas">Este mes / Próximas semanas</option>
+                  <option value="Enero">Enero</option>
+                  <option value="Febrero">Febrero</option>
+                  <option value="Marzo" selected>Marzo</option>
+                  <option value="Abril">Abril</option>
+                  <option value="Mayo - Diciembre">Mayo - Diciembre</option>
+                  <option value="Aún por definir">Aún por definir</option>
+                </select>
+              </div>
+
+              <p class="text-xs font-medium text-amber-300/90 text-center">
+                Cupos limitados en temporada de asambleas ordinarias (febrero – abril).
+              </p>
+
+              <button
+                type="submit"
+                class="w-full inline-flex items-center justify-center gap-2.5 bg-[#059669] hover:bg-[#10b981] text-white font-semibold px-6 py-4 rounded-xl shadow-lg transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+              >
+                <i class="fab fa-whatsapp text-xl"></i>
+                Cotizar en 5 minutos por WhatsApp
+              </button>
+              <p class="text-xs text-center text-slate-400">
+                WhatsApp directo VotaSoft: +57 304 213 1248
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botón flotante discreto de WhatsApp (solo en /Votasoft) -->
+  <a
+    href={WHATSAPP_DEFAULT_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Cotizar VotaSoft por WhatsApp"
+    class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 bg-[#059669] hover:bg-[#10b981] text-white font-semibold px-4 py-3 rounded-full shadow-xl shadow-emerald-950/40 transition-all duration-300 hover:scale-105"
+  >
+    <i class="fab fa-whatsapp text-2xl"></i>
+    <span class="hidden sm:inline text-sm">Cotizar VotaSoft</span>
+  </a>
+
+  <script>
+    // Galería interactiva por pestañas
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-gallery-tab]');
+    const panels = document.querySelectorAll<HTMLElement>('[data-gallery-panel]');
+
+    const activeTabClasses = ['bg-[#059669]', 'text-white', 'border-[#059669]', 'shadow-md'];
+    const inactiveTabClasses = [
+      'bg-white',
+      'dark:bg-slate-800',
+      'text-dark',
+      'dark:text-slate-200',
+      'border-slate-200',
+      'dark:border-slate-700',
+      'hover:border-[#059669]',
+    ];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-gallery-tab');
+        if (!targetId) return;
+
+        tabs.forEach((btn) => {
+          const isSelected = btn === tab;
+          btn.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            btn.classList.remove(...inactiveTabClasses);
+            btn.classList.add(...activeTabClasses);
+          } else {
+            btn.classList.remove(...activeTabClasses);
+            btn.classList.add(...inactiveTabClasses);
+          }
+        });
+
+        panels.forEach((panel) => {
+          const matches = panel.getAttribute('data-gallery-panel') === targetId;
+          panel.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+
+    // Acordeón FAQ interactivo
+    const faqTriggers = document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]');
+    faqTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const contentId = trigger.getAttribute('aria-controls');
+        const content = contentId ? document.getElementById(contentId) : null;
+        const icon = trigger.querySelector('[data-faq-icon]');
+
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        if (content) content.classList.toggle('hidden', isExpanded);
+        if (icon) icon.classList.toggle('rotate-180', !isExpanded);
+      });
+    });
+
+    // Mini-cotizador sin backend hacia WhatsApp VotaSoft
+    const quoterForm = document.getElementById('votasoftQuoterForm') as HTMLFormElement | null;
+    if (quoterForm) {
+      quoterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const units = (document.getElementById('vs-units') as HTMLSelectElement | null)?.value || '';
+        const modality = (document.getElementById('vs-modality') as HTMLSelectElement | null)?.value || '';
+        const month = (document.getElementById('vs-month') as HTMLSelectElement | null)?.value || '';
+
+        const message = [
+          'Hola, quisiera cotizar VotaSoft para la asamblea de nuestra copropiedad:',
+          '',
+          `• Unidades aproximadas: ${units}`,
+          `• Modalidad de interés: ${modality}`,
+          `• Mes estimado: ${month}`,
+        ].join('\n');
+
+        const url = `https://wa.me/573042131248?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    }
+  </script>
+</Layout>

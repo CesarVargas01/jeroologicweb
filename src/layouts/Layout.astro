@@ -7,9 +7,10 @@ interface Props {
   title: string;
   description?: string;
   image?: string; // Opcional: URL de la imagen para redes sociales
+  hideFloatingWhatsApp?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, hideFloatingWhatsApp = false } = Astro.props;
 
 // Generar metadatos usando utilidades
 const metadata = generatePageMetadata(title, description, image);
@@ -105,15 +106,17 @@ const structuredData = generateStructuredData();
     </main>
 
     <!-- Floating action buttons -->
-    <a
-      href="https://wa.me/573208718037"
-      class="whatsapp-btn"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chatea con nosotros por WhatsApp"
-    >
-      <i class="fab fa-whatsapp"></i>
-    </a>
+    {!hideFloatingWhatsApp && (
+      <a
+        href="https://wa.me/573208718037"
+        class="whatsapp-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chatea con nosotros por WhatsApp"
+      >
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    )}
 
     <button id="scrollToTopBtn" aria-label="Volver arriba">
       <i class="fas fa-arrow-up"></i>

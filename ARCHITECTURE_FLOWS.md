@@ -4,7 +4,7 @@
 - **Core:** Astro `5.13.2`, TypeScript `5.9.2`. Sitio **100% estático (SSG)** sin backend, sin adaptador SSR ni Vercel KV.
 - **UI/Estilos:** Tailwind CSS `3.4.17` (`@astrojs/tailwind`, `@tailwindcss/typography`), `astro-icon` (`fa-brands`, `mdi`), Font Awesome 6.4 CDN, `public/global.css`. Sin frameworks JS de cliente (solo vanilla JS en `public/js/*` y script inline en `ThemeToggleButton.astro`; cero directivas `client:*`).
 - **SEO/Calidad:** `@astrojs/sitemap`, `@astrojs/check`, ESLint 8, Prettier 3.
-- **Modo SSG (`astro.config.mjs` + `vercel.json`):** `output: 'static'` (todas las páginas se generan como HTML estático en `dist/`). `vercel.json` gestiona las cabeceras de seguridad (CSP, HSTS, X-Frame-Options, etc.) y caché de assets en producción; sin redirecciones configuradas.
+- **Modo SSG (`astro.config.mjs` + `vercel.json`):** `output: 'static'` (todas las páginas se generan como HTML estático en `dist/`). `vercel.json` gestiona las cabeceras de seguridad (CSP, HSTS, X-Frame-Options, etc.), caché de assets y redirección permanente `308` de `/votasoft` → `/Votasoft`.
 - **Comandos (`package.json`):** `npm run dev` | `npm run build` | `npm run preview` | `npm run type-check` (`astro check`) | `npm run lint` | `npm run format:check`.
 
 ## 2. Variables de Entorno y Backend
@@ -17,7 +17,7 @@
 - **Layout y base:** `src/layouts/Layout.astro`, `src/utils/seo.ts`, `public/global.css`, `tailwind.config.mjs`.
 - **Navegación y UX global:** `src/components/Header.astro`, `src/components/ThemeToggleButton.astro`, `src/components/Footer.astro`, `public/js/navigation.js`, `public/js/scroll-effects.js`.
 - **Home y secciones:** `src/pages/index.astro` (`#home`, `#services`, `#technologies`, `#advantages`, `#contact`), `src/components/ServiceCard.astro`, `src/components/TechnologyLogo.astro`, `src/components/AdvantageCard.astro`.
-- **Rutas de producto (`/Votasoft`):** No existe actualmente en `src/pages/`.
+- **Rutas de producto (`/Votasoft`):** `src/pages/Votasoft.astro` (landing comercial VotaSoft by Jeroologic con galería interactiva, acordeón FAQ, mini-cotizador WhatsApp `+57 304 213 1248` y descarga de brochure en `public/votasoft/`); redirección `/votasoft` → `/Votasoft` en `vercel.json`.
 - **Componentes sin uso activo:** `src/components/Breadcrumbs.astro`, `src/components/ServiceIcon.astro`.
 
 ### Flujo 2: Blog / Certificaciones / Recursos

@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/votasoft",
+      "destination": "/Votasoft",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
