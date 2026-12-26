@@ -29,13 +29,49 @@ const navStyles = {
 interface NavLink {
   href: string;
   text: string;
+  description?: string;
+  badge?: string;
+  badgeVariant?: 'emerald' | 'amber';
   isExternal?: boolean;
   subLinks?: NavLink[];
 }
 
+const isLinkActive = (link: NavLink): boolean => {
+  if (link.subLinks?.some((sub) => !sub.isExternal && !sub.href.startsWith('/#') && isActive(sub.href))) {
+    return true;
+  }
+  if (link.href.startsWith('/#') || link.href === '#') return false;
+  return isActive(link.href);
+};
+
 const navLinks: NavLink[] = [
   { href: "/#services", text: "Servicios" },
-  { href: "/Votasoft", text: "VotaSoft" },
+  {
+    href: "/Votasoft",
+    text: "Soluciones",
+    subLinks: [
+      {
+        href: "/Votasoft",
+        text: "VotaSoft",
+        badge: "Disponible",
+        badgeVariant: "emerald",
+        description: "Asambleas y votaciones PH (Ley 675)",
+      },
+      {
+        href: "https://wa.me/573042131248?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20lanzamiento%20de%20Minuta%20Digital%20para%20porter%C3%ADas",
+        text: "Minuta Digital",
+        badge: "Próximamente",
+        badgeVariant: "amber",
+        description: "Control de portería y seguridad residencial",
+        isExternal: true,
+      },
+      {
+        href: "/#services",
+        text: "Desarrollo a la medida",
+        description: "Web, bases de datos y automatizaciones",
+      },
+    ],
+  },
   { href: "/#chat-example", text: "Demo Chat" },
   { href: "/#technologies", text: "Tecnologías" },
   { href: "/#advantages", text: "Ventajas" },
@@ -63,37 +99,71 @@ const navLinks: NavLink[] = [
 
       <!-- Desktop Navigation -->
       <ul class="hidden md:flex items-center space-x-2">
-        {navLinks.map(link => (
+        {navLinks.map(link => {
+          const hasDescriptions = Boolean(link.subLinks?.some(sub => sub.description));
+          return (
           <li class={link.subLinks ? "relative group" : ""}>
             <a
               href={link.href}
+              aria-haspopup={link.subLinks ? "true" : undefined}
               class:list={[
                 navStyles.desktop.base,
-                isActive(link.href) ? navStyles.desktop.active : navStyles.desktop.inactive,
+                isLinkActive(link) ? navStyles.desktop.active : navStyles.desktop.inactive,
                 link.subLinks ? "flex items-center gap-1.5" : ""
               ]}
             >
               {link.text}
               {link.subLinks && (
-                <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
               )}
             </a>
             {link.subLinks && (
-              <ul class="absolute top-full left-1/2 -translate-x-1/2 w-48 bg-white shadow-lg rounded-lg px-2 pb-2 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none group-hover:pointer-events-auto dark:bg-slate-800">
-                {link.subLinks.map(subLink => (
+              <ul class:list={[
+                "absolute top-full left-1/2 -translate-x-1/2 bg-white shadow-xl rounded-xl p-2 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto border border-slate-200/80 dark:border-slate-700 dark:bg-slate-800",
+                hasDescriptions ? "w-72 space-y-1" : "w-48"
+              ]}>
+                {link.subLinks.map(subLink => {
+                  const subActive = !subLink.isExternal && !subLink.href.startsWith('/#') && isActive(subLink.href);
+                  return (
                   <li>
-                    <a href={subLink.href} class:list={[
-                      "block w-full text-left px-4 py-2 rounded-md text-sm",
-                      isActive(subLink.href) ? "bg-primary/10 text-primary font-semibold dark:bg-primary/20" : "text-dark hover:bg-primary/5 dark:text-light dark:hover:bg-primary/10"
-                    ]}>
-                      {subLink.text}
+                    <a
+                      href={subLink.href}
+                      target={subLink.isExternal ? "_blank" : undefined}
+                      rel={subLink.isExternal ? "noopener noreferrer" : undefined}
+                      class:list={[
+                        "block w-full text-left px-3.5 py-2.5 rounded-lg transition-colors",
+                        subActive
+                          ? "bg-primary/10 text-primary font-semibold dark:bg-primary/20 dark:text-primary-light"
+                          : "text-dark hover:bg-primary/5 dark:text-light dark:hover:bg-primary/10"
+                      ]}
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-sm font-semibold">{subLink.text}</span>
+                        {subLink.badge && (
+                          <span class:list={[
+                            "text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap",
+                            subLink.badgeVariant === "emerald"
+                              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300"
+                              : "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300"
+                          ]}>
+                            {subLink.badge}
+                          </span>
+                        )}
+                      </div>
+                      {subLink.description && (
+                        <p class="text-xs text-gray dark:text-slate-400 mt-0.5 font-normal leading-snug">
+                          {subLink.description}
+                        </p>
+                      )}
                     </a>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             )}
           </li>
-        ))}
+          );
+        })}
       </ul>
       
       <!-- Right side controls -->
@@ -120,17 +190,17 @@ const navLinks: NavLink[] = [
   </div>
 
   <!-- Mobile Menu -->
-  <div id="mobileMenu" class="md:hidden fixed top-0 left-0 w-full h-screen bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center transition-transform duration-500 ease-in-out transform -translate-y-full z-40 dark:bg-dark/95" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
+  <div id="mobileMenu" class="md:hidden fixed top-0 left-0 w-full h-screen bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center overflow-y-auto py-24 transition-transform duration-500 ease-in-out transform -translate-y-full z-40 dark:bg-dark/95" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
     <h2 id="mobile-menu-title" class="sr-only">Menú de navegación móvil</h2>
     
-    <ul class="flex flex-col items-center space-y-4 w-full px-10" role="menu">
+    <ul class="flex flex-col items-center space-y-4 w-full px-8" role="menu">
        {navLinks.map(link => (
           <li class="w-full">
              <a
               href={link.href}
               class:list={[
                 navStyles.mobile.base,
-                isActive(link.href) ? navStyles.mobile.active : navStyles.mobile.inactive
+                isLinkActive(link) ? navStyles.mobile.active : navStyles.mobile.inactive
               ]}
               data-is-nav-link
             >
@@ -138,16 +208,42 @@ const navLinks: NavLink[] = [
             </a>
             {link.subLinks && (
                <ul class="mt-2 space-y-2">
-                {link.subLinks.map(subLink => (
+                {link.subLinks.map(subLink => {
+                  const subActive = !subLink.isExternal && !subLink.href.startsWith('/#') && isActive(subLink.href);
+                  return (
                   <li>
-                    <a href={subLink.href} class:list={[
-                      "block text-center text-lg font-medium",
-                       isActive(subLink.href) ? "text-primary dark:text-primary-light" : "text-gray hover:text-primary dark:text-slate-400 dark:hover:text-primary-light"
-                    ]} data-is-nav-link>
-                      {subLink.text}
+                    <a
+                      href={subLink.href}
+                      target={subLink.isExternal ? "_blank" : undefined}
+                      rel={subLink.isExternal ? "noopener noreferrer" : undefined}
+                      class:list={[
+                        "block text-center text-base font-medium py-1",
+                        subActive ? "text-primary dark:text-primary-light font-semibold" : "text-gray hover:text-primary dark:text-slate-300 dark:hover:text-primary-light"
+                      ]}
+                      data-is-nav-link
+                    >
+                      <span class="inline-flex items-center justify-center gap-2">
+                        <span>{subLink.text}</span>
+                        {subLink.badge && (
+                          <span class:list={[
+                            "text-[11px] font-semibold px-2 py-0.5 rounded-full",
+                            subLink.badgeVariant === "emerald"
+                              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300"
+                              : "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300"
+                          ]}>
+                            {subLink.badge}
+                          </span>
+                        )}
+                      </span>
+                      {subLink.description && (
+                        <span class="block text-xs text-slate-500 dark:text-slate-400 font-normal mt-0.5">
+                          {subLink.description}
+                        </span>
+                      )}
                     </a>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             )}
           </li>

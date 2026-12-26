@@ -7,16 +7,17 @@ interface Props {
   title: string;
   description?: string;
   image?: string; // Opcional: URL de la imagen para redes sociales
+  canonical?: string; // Opcional: URL canónica explícita
   hideFloatingWhatsApp?: boolean;
 }
 
-const { title, description, image, hideFloatingWhatsApp = false } = Astro.props;
+const { title, description, image, canonical, hideFloatingWhatsApp = false } = Astro.props;
 
 // Generar metadatos usando utilidades
 const metadata = generatePageMetadata(title, description, image);
 
 // URL canónica para SEO
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = canonical ? new URL(canonical) : new URL(Astro.url.pathname, Astro.site);
 
 // URL de la imagen para redes sociales
 const socialImageURL = image
@@ -46,6 +47,7 @@ const structuredData = generateStructuredData();
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={metadata.title} />
     <meta property="og:description" content={metadata.description} />
@@ -64,6 +66,7 @@ const structuredData = generateStructuredData();
       set:html={JSON.stringify(structuredData)}
       is:inline
     />
+    <slot name="head" />
 
     <link
       rel="preload"

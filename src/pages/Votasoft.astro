@@ -64,7 +64,7 @@ const galleryTabs = [
     label: 'Cabina móvil del propietario',
     shortLabel: 'Cabina móvil',
     image: '/votasoft/screens/01-cabina-movil.png',
-    alt: 'Cabina móvil del propietario en Conjunto Residencial Los Pinos con VotaSoft',
+    alt: 'Cabina móvil de VotaSoft para votación de propietarios en asambleas de propiedad horizontal Colombia',
     caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Votación clara desde cualquier celular',
     bullets: [
       {
@@ -86,7 +86,7 @@ const galleryTabs = [
     label: 'Proyección de resultados en vivo',
     shortLabel: 'Resultados en vivo',
     image: '/votasoft/screens/02-resultados-vivo.png',
-    alt: 'Pantalla de proyección de resultados en vivo de Conjunto Residencial Los Pinos',
+    alt: 'Proyección de resultados en vivo, quórum en sala y mayorías Ley 675 en asamblea de propiedad horizontal con VotaSoft',
     caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Quórum en sala y resultados certificados en pantalla gigante',
     bullets: [
       {
@@ -108,7 +108,7 @@ const galleryTabs = [
     label: 'Ingreso y cierre blindado con QR dinámico',
     shortLabel: 'QR ingreso y cierre',
     image: '/votasoft/screens/03-puerta-qr.png',
-    alt: 'Control de ingreso y cierre presencial con código QR dinámico en Conjunto Residencial Los Pinos',
+    alt: 'Control de ingreso y quórum de cierre con código QR dinámico rotativo en asambleas PH con VotaSoft',
     caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Motor rotativo para ingreso sin filas y Quórum de Cierre',
     bullets: [
       {
@@ -130,7 +130,7 @@ const galleryTabs = [
     label: 'Control operativo y moderación',
     shortLabel: 'Control operativo',
     image: '/votasoft/screens/04-control-asamblea.png',
-    alt: 'Panel de control operativo y moderación de asamblea en Conjunto Residencial Los Pinos',
+    alt: 'Panel de control operativo, moderación de turnos y quórum vigente de VotaSoft para administradores de propiedad horizontal',
     caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Orden del día y moderación centralizada',
     bullets: [
       {
@@ -261,14 +261,116 @@ const faqs = [
       'VotaSoft registra salidas anticipadas (Check-out) descontando ese coeficiente en vivo y emite una alerta preventiva si el quórum en sala cae por debajo del 50% (Art. 45 Ley 675). Al finalizar, activa la Verificación de Quórum de Cierre en 3 canales (QR rotativo en salón para presenciales, PIN en pantalla para virtuales y confirmación en mesa para papeleta física) y entrega un Reporte Privado de Permanencia como respaldo objetivo para el Consejo, respetando el debido proceso del reglamento y la Ley 1581.',
   },
 ];
+
+const votasoftSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'VotaSoft by Jeroo Logic',
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Asambleas y Votaciones de Propiedad Horizontal',
+      operatingSystem: 'Web (iOS, Android, Windows, macOS)',
+      url: 'https://www.jeroologic.com/Votasoft',
+      image: 'https://www.jeroologic.com/votasoft/screens/02-resultados-vivo.png',
+      description:
+        'Plataforma para asambleas presenciales, virtuales y mixtas de Propiedad Horizontal (Ley 675). QR dinámico, mayorías automáticas, quórum de cierre y actas al instante.',
+      inLanguage: 'es-CO',
+      provider: {
+        '@type': 'Organization',
+        name: 'Jeroo Logic',
+        url: 'https://www.jeroologic.com',
+      },
+      featureList: [
+        'QR dinámico rotativo de ingreso y cierre',
+        'Validación automática de mayorías Art. 45 y Art. 46 Ley 675',
+        'Votación independiente por sector Residencial y Comercial',
+        'Control automático de poderes según reglamento',
+        'Registro de salidas anticipadas (Check-out) y alerta del 50%',
+        'Verificación de Quórum de Cierre en 3 canales',
+        'Generación inmediata de actas en Word y PDF',
+        'Cumplimiento de protección de datos personales Ley 1581',
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'Operación y Plataforma de Asambleas de Propiedad Horizontal — VotaSoft',
+      serviceType: 'Asambleas presenciales, virtuales y mixtas de Propiedad Horizontal',
+      url: 'https://www.jeroologic.com/Votasoft',
+      provider: {
+        '@type': 'Organization',
+        name: 'Jeroo Logic',
+        url: 'https://www.jeroologic.com',
+        telephone: '+57-304-213-1248',
+        email: 'votasoft@jeroologic.com',
+      },
+      areaServed: [
+        { '@type': 'Country', name: 'Colombia' },
+        { '@type': 'City', name: 'Bogotá' },
+        { '@type': 'City', name: 'Chía' },
+        { '@type': 'City', name: 'Cajicá' },
+        { '@type': 'City', name: 'Funza' },
+        { '@type': 'City', name: 'Mosquera' },
+        { '@type': 'City', name: 'Madrid' },
+        { '@type': 'City', name: 'Soacha' },
+        { '@type': 'City', name: 'Medellín' },
+        { '@type': 'City', name: 'Cali' },
+        { '@type': 'City', name: 'Barranquilla' },
+        { '@type': 'City', name: 'Bucaramanga' },
+        { '@type': 'City', name: 'Cartagena' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: 'https://www.jeroologic.com/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Soluciones',
+          item: 'https://www.jeroologic.com/#services',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'VotaSoft',
+          item: 'https://www.jeroologic.com/Votasoft',
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout
-  title="VotaSoft by Jeroologic — Plataforma de Asambleas de Propiedad Horizontal en Colombia"
-  description="Termine su asamblea de propiedad horizontal en la mitad de tiempo, sin filas y con respaldo Ley 675 y Ley 1581. Votación presencial, virtual y mixta con validación automática de mayorías y Quórum de Cierre certificado."
+  title="VotaSoft | Software de Votaciones y Asambleas PH en Colombia"
+  description="Plataforma para asambleas presenciales, virtuales y mixtas de Propiedad Horizontal (Ley 675). QR dinámico, mayorías automáticas, quórum de cierre y actas al instante."
   image="/votasoft/screens/02-resultados-vivo.png"
+  canonical="https://www.jeroologic.com/Votasoft"
   hideFloatingWhatsApp={true}
 >
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(votasoftSchema)}
+    is:inline
+  />
   <!-- 1. HERO PRINCIPAL -->
   <section class="relative overflow-hidden bg-[#0f172a] text-white pt-28 pb-16 lg:pt-32 lg:pb-24">
     <div
@@ -338,7 +440,7 @@ const faqs = [
               </div>
               <img
                 src="/votasoft/screens/02-resultados-vivo.png"
-                alt="Proyección de resultados en vivo con VotaSoft en asamblea de propiedad horizontal"
+                alt="Proyección de resultados en vivo, quórum en sala y mayorías Ley 675 en asamblea de propiedad horizontal con VotaSoft"
                 width="1200"
                 height="750"
                 class="w-full h-auto block"
@@ -352,7 +454,7 @@ const faqs = [
               <div class="rounded-[16px] overflow-hidden bg-slate-900">
                 <img
                   src="/votasoft/screens/01-cabina-movil.png"
-                  alt="Cabina móvil del propietario para votar desde el celular con VotaSoft"
+                  alt="Cabina móvil de VotaSoft para votación de propietarios en asambleas de propiedad horizontal Colombia"
                   width="420"
                   height="840"
                   class="w-full h-auto block"
@@ -712,10 +814,14 @@ const faqs = [
           </div>
         ))}
       </div>
+      <!-- Cobertura geográfica Colombia (Local SEO) -->
+      <div class="mt-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-6 py-5 text-center">
+        <p class="text-sm sm:text-base text-gray dark:text-slate-300 leading-relaxed max-w-4xl mx-auto">
+          <strong class="text-dark dark:text-white">Cobertura en toda Colombia:</strong> operamos asambleas <strong class="text-dark dark:text-white">virtuales y mixtas a nivel nacional</strong> y servicio presencial <em>"Llave en Mano"</em> en <strong class="text-dark dark:text-white">Bogotá, Sabana de Bogotá</strong> (Chía, Cajicá, Funza, Mosquera, Madrid, Soacha) y principales ciudades del país (<strong class="text-dark dark:text-white">Medellín, Cali, Barranquilla, Bucaramanga y Cartagena</strong>).
+        </p>
+      </div>
     </div>
   </section>
-
-  <!-- 7. PREGUNTAS FRECUENTES (ACORDEÓN INTERACTIVO) -->
   <section class="py-20 bg-slate-50 dark:bg-[#0f172a]" id="faq">
     <div class="w-full max-w-4xl mx-auto px-5">
       <div class="text-center mb-12">

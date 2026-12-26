@@ -1,0 +1,35 @@
+# Jeroo Logic
+
+> Jeroo Logic es una firma colombiana de tecnología especializada en soluciones de software para Propiedad Horizontal, automatización de procesos, bases de datos y desarrollo web a la medida.
+
+- Sitio oficial: https://www.jeroologic.com/
+- Sitemap: https://www.jeroologic.com/sitemap-index.xml
+- Ubicación base: Funza, Cundinamarca — cobertura en toda Colombia.
+
+## Soluciones de Software
+
+### VotaSoft by Jeroo Logic (Disponible)
+- URL: https://www.jeroologic.com/Votasoft
+- Brochure comercial (PDF): https://www.jeroologic.com/votasoft/Brochure_Comercial_VotaSoft.pdf
+- Descripción: Plataforma integral para asambleas presenciales, virtuales y mixtas de Propiedad Horizontal en Colombia (edificios, conjuntos de casas y centros comerciales).
+- Capacidades clave:
+  - Acreditación rápida y verificación de cierre mediante código QR dinámico rotativo (impide registros presenciales desde casa o reenvíos por WhatsApp).
+  - Control automático de poderes conforme al reglamento interno de la copropiedad.
+  - Votación desde celular sin apps ni contraseñas, unificada en tiempo real con papeleta física para adultos mayores.
+  - Validación automática de Mayoría Ordinaria (Art. 45) y Calificada del 70% (Art. 46) de la Ley 675, incluyendo votaciones independientes por sector Residencial y Comercial.
+  - Registro de salidas anticipadas (Check-out), alerta preventiva si el quórum cae por debajo del 50% y Verificación de Quórum de Cierre en 3 canales (QR rotativo en salón, PIN virtual y confirmación en mesa).
+  - Entrega inmediata al cierre de 5 documentos oficiales: acta en Word y PDF, listado certificado de quórum y poderes, informe por punto votado, trazabilidad para Revisoría Fiscal y Reporte Confidencial de Permanencia bajo Ley 1581.
+- Modalidades: Virtual o Mixta (Autogestión Asistida), Servicio Integral "Llave en Mano" (Todo Incluido) y Plan Multi-Conjunto para administradores.
+- Cobertura: Virtual y mixta en toda Colombia; operación presencial "Llave en Mano" en Bogotá, Sabana de Bogotá (Chía, Cajicá, Funza, Mosquera, Madrid, Soacha) y principales ciudades (Medellín, Cali, Barranquilla, Bucaramanga, Cartagena).
+- Contacto comercial VotaSoft:
+  - WhatsApp: +57 304 213 1248 (https://wa.me/573042131248)
+  - Correo: votasoft@jeroologic.com
+
+### Minuta Digital (Próximamente)
+- Descripción: Solución para control de portería, registro de visitantes y seguridad residencial en copropiedades.
+- Información de lanzamiento: +57 304 213 1248 / votasoft@jeroologic.com
+
+### Desarrollo a la Medida y Automatizaciones
+- URL: https://www.jeroologic.com/#services
+- Servicios: Automatización de procesos (n8n, Make), diseño y optimización de bases de datos, soluciones cloud, desarrollo web a la medida, integraciones y análisis de datos.
+- Contacto general Jeroo Logic: WhatsApp +57 320 871 8037 · jeroologic@gmail.com
