@@ -32,4 +32,4 @@
 ### Desarrollo a la Medida y Automatizaciones
 - URL: https://www.jeroologic.com/#services
 - Servicios: Automatización de procesos (n8n, Make), diseño y optimización de bases de datos, soluciones cloud, desarrollo web a la medida, integraciones y análisis de datos.
-- Contacto general Jeroo Logic: WhatsApp +57 302 134 7340 · jeroologic@gmail.com
+- Contacto general Jeroo Logic: WhatsApp +57 302 134 7340 · contacto@jeroologic.com
