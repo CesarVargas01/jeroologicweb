@@ -23,9 +23,9 @@ export function generateStructuredData(config: StructuredDataConfig = {}) {
     description: 'Soluciones de software y automatización empresarial con tecnologías modernas',
     url: 'https://www.jeroologic.com',
     logo: 'https://www.jeroologic.com/logo.svg',
-    telephone: '+57-320-871-8037',
+    telephone: '+57-302-134-7340',
     addressCountry: 'CO',
-    sameAs: ['https://wa.me/573208718037', 'https://t.me/573208718037'],
+    sameAs: ['https://wa.me/573021347340', 'https://t.me/573021347340'],
     serviceType: 'Software Development',
     serviceDescription: 'Automatización de procesos, desarrollo web, bases de datos y soluciones cloud'
   };

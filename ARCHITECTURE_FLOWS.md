@@ -17,7 +17,7 @@
 - **Layout y base:** `src/layouts/Layout.astro`, `src/utils/seo.ts`, `public/global.css`, `tailwind.config.mjs`.
 - **Navegación y UX global:** `src/components/Header.astro`, `src/components/ThemeToggleButton.astro`, `src/components/Footer.astro`, `public/js/navigation.js`, `public/js/scroll-effects.js`.
 - **Home y secciones:** `src/pages/index.astro` (`#home`, `#services`, `#technologies`, `#advantages`, `#contact`), `src/components/ServiceCard.astro`, `src/components/TechnologyLogo.astro`, `src/components/AdvantageCard.astro`.
-- **Rutas de producto (`/Votasoft`):** `src/pages/Votasoft.astro` (landing comercial VotaSoft by Jeroologic con galería interactiva, acordeón FAQ, mini-cotizador WhatsApp `+57 304 213 1248` y descarga de brochure en `public/votasoft/`); redirección `/votasoft` → `/Votasoft` en `vercel.json`.
+- **Rutas de producto (`/Votasoft`):** `src/pages/Votasoft.astro` (landing comercial VotaSoft by Jeroologic con galería interactiva, acordeón FAQ, mini-cotizador WhatsApp `+57 302 134 7340` y descarga de brochure en `public/votasoft/`); redirección `/votasoft` → `/Votasoft` en `vercel.json`.
 - **Componentes sin uso activo:** `src/components/Breadcrumbs.astro`, `src/components/ServiceIcon.astro`.
 
 ### Flujo 2: Blog / Certificaciones / Recursos
@@ -27,7 +27,7 @@
 
 ### Flujo 3: Formulario de Contacto (WhatsApp) y Notificaciones
 - **UI:** `src/pages/index.astro` (`#contact`, `#contactForm`, botón "Enviar por WhatsApp").
-- **Cliente, validación y toasts:** `public/js/forms.js` (`FormManager`: valida Nombre/Mensaje, arma el texto y abre `https://wa.me/573208718037?text=...` con `window.open`, muestra toast seguro vía `textContent`), `public/js/shared-validation.js`, estilos `.notification` en `public/global.css`.
+- **Cliente, validación y toasts:** `public/js/forms.js` (`FormManager`: valida Nombre/Mensaje, arma el texto y abre `https://wa.me/573021347340?text=...` con `window.open`, muestra toast seguro vía `textContent`), `public/js/shared-validation.js`, estilos `.notification` en `public/global.css`.
 - **Módulos compartidos/legado:** `src/shared/validation.ts`, `src/utils/validation.ts` (deprecado).
 
 ### Flujo 4: Demo Chat y Otros Módulos

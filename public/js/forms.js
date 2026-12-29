@@ -53,7 +53,7 @@ class FormManager {
 
     // Construir mensaje claro en español para WhatsApp
     const text = this.buildWhatsAppMessage(formData);
-    const whatsappUrl = `https://wa.me/573208718037?text=${encodeURIComponent(text)}`;
+    const whatsappUrl = `https://wa.me/573021347340?text=${encodeURIComponent(text)}`;
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
