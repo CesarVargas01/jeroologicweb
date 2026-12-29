@@ -63,7 +63,9 @@ const galleryTabs = [
     id: 'cabina',
     label: 'Cabina móvil del propietario',
     shortLabel: 'Cabina móvil',
-    image: '/votasoft/screens/01-cabina-movil.png',
+    image: '/votasoft/screens/01-cabina-movil.webp',
+    width: 494,
+    height: 998,
     alt: 'Cabina móvil de VotaSoft para votación de propietarios en asambleas de propiedad horizontal Colombia',
     caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Votación clara desde cualquier celular',
     bullets: [
@@ -85,7 +87,9 @@ const galleryTabs = [
     id: 'resultados',
     label: 'Proyección de resultados en vivo',
     shortLabel: 'Resultados en vivo',
-    image: '/votasoft/screens/02-resultados-vivo.png',
+    image: '/votasoft/screens/02-resultados-vivo.webp',
+    width: 1422,
+    height: 814,
     alt: 'Proyección de resultados en vivo, quórum en sala y mayorías Ley 675 en asamblea de propiedad horizontal con VotaSoft',
     caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Quórum en sala y resultados certificados en pantalla gigante',
     bullets: [
@@ -107,7 +111,9 @@ const galleryTabs = [
     id: 'puerta',
     label: 'Ingreso y cierre blindado con QR dinámico',
     shortLabel: 'QR ingreso y cierre',
-    image: '/votasoft/screens/03-puerta-qr.png',
+    image: '/votasoft/screens/03-puerta-qr.webp',
+    width: 2560,
+    height: 1600,
     alt: 'Control de ingreso y quórum de cierre con código QR dinámico rotativo en asambleas PH con VotaSoft',
     caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Motor rotativo para ingreso sin filas y Quórum de Cierre',
     bullets: [
@@ -129,7 +135,9 @@ const galleryTabs = [
     id: 'control',
     label: 'Control operativo y moderación',
     shortLabel: 'Control operativo',
-    image: '/votasoft/screens/04-control-asamblea.png',
+    image: '/votasoft/screens/04-control-asamblea.webp',
+    width: 839,
+    height: 689,
     alt: 'Panel de control operativo, moderación de turnos y quórum vigente de VotaSoft para administradores de propiedad horizontal',
     caption: 'Ejemplo real: Conjunto Residencial Los Pinos — Orden del día y moderación centralizada',
     bullets: [
@@ -439,12 +447,13 @@ const votasoftSchema = {
                 </span>
               </div>
               <img
-                src="/votasoft/screens/02-resultados-vivo.png"
+                src="/votasoft/screens/02-resultados-vivo.webp"
                 alt="Proyección de resultados en vivo, quórum en sala y mayorías Ley 675 en asamblea de propiedad horizontal con VotaSoft"
-                width="1200"
-                height="750"
+                width="1422"
+                height="814"
                 class="w-full h-auto block"
                 fetchpriority="high"
+                decoding="async"
               />
             </div>
 
@@ -453,11 +462,13 @@ const votasoftSchema = {
               <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto mb-1.5"></div>
               <div class="rounded-[16px] overflow-hidden bg-slate-900">
                 <img
-                  src="/votasoft/screens/01-cabina-movil.png"
+                  src="/votasoft/screens/01-cabina-movil.webp"
                   alt="Cabina móvil de VotaSoft para votación de propietarios en asambleas de propiedad horizontal Colombia"
-                  width="420"
-                  height="840"
+                  width="494"
+                  height="998"
                   class="w-full h-auto block"
+                  fetchpriority="high"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -593,7 +604,10 @@ const votasoftSchema = {
               <img
                 src={tab.image}
                 alt={tab.alt}
+                width={tab.width}
+                height={tab.height}
                 loading="lazy"
+                decoding="async"
                 class="w-full max-h-[460px] object-contain mx-auto block"
               />
             </div>
