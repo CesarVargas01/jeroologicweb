@@ -1,0 +1,225 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+
+const canonicalUrl = 'https://www.jeroologic.com/blog/asamblea-presencial-virtual-mixta-colombia';
+const pageTitle = 'Asamblea presencial, virtual o mixta en Colombia (PH)';
+const pageDescription =
+  'Compare asambleas presenciales, virtuales y mixtas para conjuntos de 100 a 600+ unidades: tiempos, QR en puerta, turnos de palabra y costos reales.';
+const whatsappUrl =
+  'https://wa.me/573021347340?text=Hola%2C%20le%C3%AD%20su%20art%C3%ADculo%20en%20el%20blog%20y%20quiero%20cotizar%20VotaSoft%20para%20nuestra%20asamblea.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: 'Asamblea presencial, virtual o mixta en Colombia: ¿cuál conviene?',
+      description: pageDescription,
+      inLanguage: 'es-CO',
+      url: canonicalUrl,
+      mainEntityOfPage: canonicalUrl,
+      datePublished: '2026-12-28',
+      dateModified: '2026-12-28',
+      image: 'https://www.jeroologic.com/votasoft/screens/02-resultados-vivo.png',
+      author: {
+        '@type': 'Organization',
+        name: 'Jeroo Logic',
+        url: 'https://www.jeroologic.com',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Jeroo Logic',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://www.jeroologic.com/logo.svg',
+        },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.jeroologic.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.jeroologic.com/blog' },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Asamblea presencial, virtual o mixta en Colombia',
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  image="/votasoft/screens/02-resultados-vivo.png"
+  canonical={canonicalUrl}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+
+  <section class="pt-28 pb-16 bg-white dark:bg-dark">
+    <div class="max-w-4xl mx-auto px-5">
+      <nav aria-label="Migas de pan" class="text-sm text-gray dark:text-slate-400 mb-6">
+        <a href="/" class="hover:text-primary dark:hover:text-primary-light">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="/blog" class="hover:text-primary dark:hover:text-primary-light">Blog</a>
+        <span class="mx-2">/</span>
+        <span class="text-dark dark:text-light">Presencial, virtual o mixta</span>
+      </nav>
+
+      <article>
+        <div class="flex flex-wrap gap-2 justify-center mb-4">
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+            Modalidades PH
+          </span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+            Logística
+          </span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            Colombia
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light text-center mb-4 leading-tight">
+          Asamblea presencial, virtual o mixta en Colombia: ¿cuál conviene?
+        </h1>
+        <p class="text-center text-gray dark:text-slate-400 text-sm mb-8">
+          Publicado el 28 de diciembre de 2026 por Jeroo Logic · Lectura de 5 min
+        </p>
+
+        <img
+          src="/votasoft/screens/03-puerta-qr.png"
+          alt="Ingreso con código QR dinámico para asambleas presenciales y mixtas de Propiedad Horizontal en Colombia"
+          class="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 mb-10"
+        />
+
+        <div class="prose max-w-none text-dark dark:text-slate-200 prose-headings:text-dark dark:prose-headings:text-white prose-h2:text-primary dark:prose-h2:text-primary-light prose-strong:text-dark dark:prose-strong:text-white prose-a:text-[#059669] dark:prose-a:text-[#10b981]">
+          <p>
+            Cada año, entre febrero y abril, miles de administraciones y Consejos de Administración en Colombia enfrentan la misma decisión antes de emitir la convocatoria: <strong>¿hacemos la asamblea presencial, 100% virtual o mixta?</strong> Elegir bien no solo impacta el presupuesto de alquiler de salón, sillas y sonido; también define cuánto durará la jornada, qué porcentaje de quórum lograrán y qué tan ordenada será la participación.
+          </p>
+
+          <h2>Comparativa de las 3 modalidades en conjuntos de 100 a 600+ unidades</h2>
+          <div class="overflow-x-auto not-prose my-8">
+            <table class="w-full text-sm text-left border-collapse rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700">
+              <thead>
+                <tr class="bg-[#0f172a] text-white">
+                  <th class="p-3.5 font-semibold">Modalidad</th>
+                  <th class="p-3.5 font-semibold">Duración estimada</th>
+                  <th class="p-3.5 font-semibold">Principales ventajas</th>
+                  <th class="p-3.5 font-semibold">Retos a cuidar</th>
+                  <th class="p-3.5 font-semibold">Cuándo conviene más</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                <tr>
+                  <td class="p-3.5 font-semibold text-dark dark:text-light">Presencial</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">2,5 a 4 horas (con votación ágil)</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Contacto directo, mayor cercanía con vecinos y fácil soporte a adultos mayores</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Filas en puerta, costo de salón/carpa/sonido y retiros anticipados</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Edificios pequeños o medianos donde la mayoría vive en el conjunto</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-dark dark:text-light">100% Virtual</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">2 a 3,5 horas</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Ahorro total de salón y sillas; alta asistencia de inversionistas fuera de la ciudad</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Verificación de identidad, soporte a adultos mayores y orden en turnos de palabra</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Conjuntos con muchos propietarios arrendadores o ubicados en otra ciudad</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-[#059669] dark:text-[#10b981]">Mixta (Híbrida)</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">2,5 a 4 horas</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Máximo quórum e inclusión: quien puede ir asiste y quien no, participa en vivo</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Evitar que desde casa se marquen presenciales y equilibrar turnos de palabra</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Copropiedades de 150 a 600+ unidades y centros comerciales</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Logística de ingreso: por qué el QR en puerta cambia todo</h2>
+          <p>
+            En una asamblea presencial o mixta de 300 a 600 unidades, el cuello de botella casi siempre ocurre en los primeros 45 minutos. Con planillas impresas se forman filas largas, los propietarios llegan molestos al salón y el quórum arranca tarde. Peor aún, si se comparte un enlace fijo por WhatsApp, alguien que está en casa podría registrarse como presencial y desordenar el conteo real.
+          </p>
+          <p>
+            La solución más práctica es proyectar un <strong>código QR dinámico rotativo en la entrada</strong> que valide presencia real en segundos y cambie periódicamente para impedir reenvíos. El mismo mecanismo puede usarse al final para certificar el <strong>Quórum de Cierre</strong> junto con un PIN en pantalla para quienes asisten en modalidad virtual y validación en mesa para papeleta física.
+          </p>
+
+          <h2>Turnos de palabra equilibrados: la clave de una asamblea mixta justa</h2>
+          <p>
+            La queja más repetida en asambleas híbridas es sentir que la mesa directiva solo le da el micrófono al salón o solo lee el chat de la videollamada. Para evitar esa fricción, es fundamental manejar una única cola de intervenciones alternando entre asistentes presenciales y virtuales, con un <strong>reloj visible en pantalla</strong> (por ejemplo, 2 minutos por intervención) que mantenga el debate enfocado y respetuoso.
+          </p>
+          <p>
+            Cuando el moderador centraliza el orden del día, los turnos de palabra y las votaciones, el Consejo gana autoridad sin necesidad de subir el tono. Si busca profundizar en cómo blindar cada votación frente a errores o reclamos, revise nuestros artículos sobre <a href="/blog/quorum-coeficientes-poderes-propiedad-horizontal">quórum, coeficientes y poderes en asambleas PH</a> y cómo <a href="/blog/evitar-impugnaciones-asambleas-ley-675">evitar impugnaciones bajo la Ley 675</a>.
+          </p>
+
+          <h2>Costos reales: dónde se va el presupuesto (y dónde se ahorra)</h2>
+          <p>
+            A primera vista, una asamblea presencial sin apoyo digital parece más barata. Sin embargo, al sumar alquiler de carpa o salón comunal externo, silletería, sonido, refrigerios, impresión de cientos de papeletas, horas extra de logísticos y semanas de digitación para el acta, el costo real —y el desgaste del administrador— suele dispararse.
+          </p>
+          <ul>
+            <li><strong>En virtual:</strong> ahorra infraestructura física, pero necesita una plataforma seria de votación ponderada por coeficiente y soporte en vivo para que la reunión no colapse por dudas de acceso.</li>
+            <li><strong>En mixta:</strong> reduce la necesidad de salones gigantes (al permitir asistencia remota), pero exige un sistema que unifique presencia en sala, conexión virtual y papeleta física en un solo resultado transparente.</li>
+          </ul>
+          <p>
+            En Colombia, plataformas como <a href="/Votasoft">VotaSoft</a> permiten operar cualquiera de las tres modalidades —con acompañamiento remoto asistido o servicio integral <em>"Llave en Mano"</em>— reduciendo hasta a la mitad la duración de la asamblea y entregando el acta y los soportes oficiales al cierre.
+          </p>
+
+          <h2>¿Cuál elegir para su próxima asamblea?</h2>
+          <p>
+            Si su copropiedad tiene menos de 100 unidades y alta residencia propia, una sesión presencial ágil con votación móvil suele ser excelente. Si una gran parte de los dueños vive fuera de la ciudad, la virtualidad le ayudará a alcanzar quórum en primera convocatoria. Y si administra un conjunto de 150 a 600+ unidades o un centro comercial, la <strong>asamblea mixta bien operada</strong> le dará el mejor equilibrio entre asistencia, transparencia y respaldo legal.
+          </p>
+        </div>
+      </article>
+
+      <!-- Bloque CTA estilo VotaSoft -->
+      <div class="mt-12 rounded-2xl bg-[#0f172a] text-white border border-emerald-500/30 p-7 sm:p-9 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#10b981]/20 text-[#10b981] mb-3">
+              VotaSoft by Jeroo Logic
+            </span>
+            <h2 class="text-2xl font-bold mb-2">Opere su asamblea presencial, virtual o mixta sin estrés</h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Cobertura virtual y mixta en toda Colombia, y servicio presencial "Llave en Mano" en Bogotá, Sabana y principales ciudades.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row md:flex-col gap-3 flex-shrink-0">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-[#059669] hover:bg-[#10b981] text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
+            >
+              <i class="fab fa-whatsapp text-lg"></i>
+              Cotizar VotaSoft por WhatsApp
+            </a>
+            <a
+              href="/Votasoft"
+              class="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
+            >
+              Conocer VotaSoft
+            </a>
+            <a
+              href="/votasoft/Brochure_Comercial_VotaSoft.pdf"
+              download="Brochure_Comercial_VotaSoft.pdf"
+              class="inline-flex items-center justify-center text-[#10b981] hover:underline font-medium text-sm"
+            >
+              Descargar Brochure PDF ↓
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/blog" class="inline-block bg-primary text-white px-7 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-lg">
+          ← Volver al Blog
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

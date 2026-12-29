@@ -22,7 +22,7 @@
 
 ### Flujo 2: Blog / Certificaciones / Recursos
 - **Recursos y proyectos:** `src/pages/recursos.astro`, `src/components/ProjectCard.astro`.
-- **Blog:** `src/pages/blog/index.astro`, `src/pages/blog/automatizacion-procesos-n8n-make.astro`, `src/pages/blog/bases-de-datos-eficientes.astro`, `src/pages/blog/desarrollo-web-a-medida.astro`, `src/components/GridCard.astro`.
+- **Blog:** `src/pages/blog/index.astro`, `src/pages/blog/evitar-impugnaciones-asambleas-ley-675.astro`, `src/pages/blog/quorum-coeficientes-poderes-propiedad-horizontal.astro`, `src/pages/blog/asamblea-presencial-virtual-mixta-colombia.astro`, `src/pages/blog/automatizacion-procesos-n8n-make.astro`, `src/pages/blog/bases-de-datos-eficientes.astro`, `src/pages/blog/desarrollo-web-a-medida.astro`, `src/components/GridCard.astro`.
 - **Certificaciones:** `src/pages/certificaciones/index.astro`, `src/pages/certificaciones/google-ai-essentials.astro`, `src/pages/certificaciones/google-prompting-essentials.astro`, `src/components/GridCard.astro`.
 
 ### Flujo 3: Formulario de Contacto (WhatsApp) y Notificaciones

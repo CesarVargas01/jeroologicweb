@@ -1,0 +1,238 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+
+const canonicalUrl = 'https://www.jeroologic.com/blog/quorum-coeficientes-poderes-propiedad-horizontal';
+const pageTitle = 'Quórum, coeficientes y poderes en asambleas PH | Guía';
+const pageDescription =
+  'Evite errores de quórum, coeficientes y exceso de poderes en Propiedad Horizontal. Integre celular y papeleta física sin frenar su asamblea en vivo.';
+const whatsappUrl =
+  'https://wa.me/573021347340?text=Hola%2C%20le%C3%AD%20su%20art%C3%ADculo%20en%20el%20blog%20y%20quiero%20cotizar%20VotaSoft%20para%20nuestra%20asamblea.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: 'Quórum, coeficientes y poderes en asambleas de Propiedad Horizontal',
+      description: pageDescription,
+      inLanguage: 'es-CO',
+      url: canonicalUrl,
+      mainEntityOfPage: canonicalUrl,
+      datePublished: '2026-12-28',
+      dateModified: '2026-12-28',
+      image: 'https://www.jeroologic.com/votasoft/screens/02-resultados-vivo.png',
+      author: {
+        '@type': 'Organization',
+        name: 'Jeroo Logic',
+        url: 'https://www.jeroologic.com',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Jeroo Logic',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://www.jeroologic.com/logo.svg',
+        },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.jeroologic.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.jeroologic.com/blog' },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Quórum, coeficientes y poderes en asambleas PH',
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  image="/votasoft/screens/02-resultados-vivo.png"
+  canonical={canonicalUrl}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+
+  <section class="pt-28 pb-16 bg-white dark:bg-dark">
+    <div class="max-w-4xl mx-auto px-5">
+      <nav aria-label="Migas de pan" class="text-sm text-gray dark:text-slate-400 mb-6">
+        <a href="/" class="hover:text-primary dark:hover:text-primary-light">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="/blog" class="hover:text-primary dark:hover:text-primary-light">Blog</a>
+        <span class="mx-2">/</span>
+        <span class="text-dark dark:text-light">Quórum, coeficientes y poderes</span>
+      </nav>
+
+      <article>
+        <div class="flex flex-wrap gap-2 justify-center mb-4">
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+            Quórum PH
+          </span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+            Coeficientes
+          </span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            Poderes
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light text-center mb-4 leading-tight">
+          Quórum, coeficientes y poderes en asambleas de Propiedad Horizontal
+        </h1>
+        <p class="text-center text-gray dark:text-slate-400 text-sm mb-8">
+          Publicado el 28 de diciembre de 2026 por Jeroo Logic · Lectura de 5 min
+        </p>
+
+        <img
+          src="/votasoft/screens/02-resultados-vivo.png"
+          alt="Cálculo de quórum en sala, coeficientes y validación automática de mayorías en asambleas de Propiedad Horizontal"
+          class="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 mb-10"
+        />
+
+        <div class="prose max-w-none text-dark dark:text-slate-200 prose-headings:text-dark dark:prose-headings:text-white prose-h2:text-primary dark:prose-h2:text-primary-light prose-strong:text-dark dark:prose-strong:text-white prose-a:text-[#059669] dark:prose-a:text-[#10b981]">
+          <p>
+            En una asamblea de 150, 300 o 600 unidades, los números son el corazón de la confianza. Basta una duda en la suma del quórum, un poder repetido o una diferencia de décimas en los coeficientes para que la reunión se detenga durante 40 minutos en discusiones estériles. Por eso, entender los errores más frecuentes —y cómo eliminarlos— es la mejor inversión para cualquier administrador o Consejo de Administración en Colombia.
+          </p>
+
+          <h2>Quórum deliberatorio vs. decisorio: la confusión más común</h2>
+          <p>
+            En primera convocatoria, la Ley 675 exige un quórum deliberatorio superior al <strong>50% del total de coeficientes</strong> de la copropiedad (Artículo 45). Si una hora después de la citada no se alcanza ese porcentaje, la ley contempla la reunión de segunda convocatoria, en la que se puede deliberar y decidir con cualquier número plural de propietarios presentes.
+          </p>
+          <p>
+            Sin embargo, el quórum inicial no es estático: si 25 propietarios se retiran después de aprobar el presupuesto, la base real de votación cambia. Un error habitual es seguir calculando porcentajes sobre el quórum de la mañana o asumir que una decisión quedó aprobada sin verificar la <strong>mayoría calificada del 70%</strong> (Artículo 46) cuando el punto del orden del día lo requiere.
+          </p>
+
+          <h2>3 errores frecuentes en el cálculo de coeficientes y cómo evitarlos</h2>
+          <ul>
+            <li><strong>Mezclar unidades y coeficientes:</strong> en edificios con apartamentos de distinto metraje o locales comerciales, 10 votos en mano no equivalen necesariamente a un porcentaje proporcional. Cada voto debe ponderarse por su coeficiente oficial registrado en el reglamento.</li>
+            <li><strong>Contar dos veces garajes o depósitos vinculados:</strong> cuando el padrón incluye parqueaderos y cuartos útiles por separado, una mala exportación en Excel puede duplicar el voto del propietario o alterar el total del 100%.</li>
+            <li><strong>Ignorar votaciones por sector en copropiedades mixtas:</strong> cuando existen módulos Residenciales y Comerciales, ciertos presupuestos y decisiones solo deben sumar los coeficientes del sector correspondiente para no afectar la validez del resultado.</li>
+          </ul>
+          <p>
+            Si quiere asegurar que estos errores no escalen a un reclamo formal, consulte también nuestra guía para <a href="/blog/evitar-impugnaciones-asambleas-ley-675">evitar impugnaciones en asambleas bajo la Ley 675</a>.
+          </p>
+
+          <h2>Control de poderes según estatutos sin peleas en la entrada</h2>
+          <p>
+            Cada reglamento de Propiedad Horizontal establece sus propias reglas sobre representación: cuántos poderes puede recibir un mismo apoderado, si un consejero o miembro de la administración tiene restricciones para representar terceros y qué soportes deben entregarse. Cuando el filtro se hace con carpetas y resaltador a las 8:00 a. m. con 200 personas haciendo fila, es normal que se filtren errores humanos.
+          </p>
+          <p>
+            Validar y cargar los poderes antes de abrir la sesión —con una regla automática que impida exceder el límite interno o registrar dos poderes para la misma unidad— ahorra tiempo en puerta y elimina la percepción de favoritismo frente a la comunidad.
+          </p>
+
+          <h2>Cómo integrar celular y papeleta física para adultos mayores</h2>
+          <p>
+            Una preocupación legítima de muchos Consejos es: <em>"¿qué pasa con los adultos mayores o propietarios que no tienen celular inteligente?"</em>. La respuesta nunca debe ser excluirlos ni obligarlos a usar una aplicación complicada.
+          </p>
+          <p>
+            La práctica ideal es operar un esquema inclusivo en el que la mayoría vota en segundos desde el navegador del celular (sin descargar aplicaciones ni crear contraseñas), mientras que en mesa se habilita la <strong>papeleta física tradicional</strong>. El voto en papel se registra al instante en el mismo consolidado para que su coeficiente sume exactamente igual en pantalla. Con <a href="/Votasoft">VotaSoft</a>, esta integración ocurre en vivo y sin recuentos manuales al final de cada punto.
+          </p>
+
+          <h2>Comparativa: Control manual en Excel vs. Control automatizado en tiempo real</h2>
+          <div class="overflow-x-auto not-prose my-8">
+            <table class="w-full text-sm text-left border-collapse rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700">
+              <thead>
+                <tr class="bg-[#0f172a] text-white">
+                  <th class="p-3.5 font-semibold">Aspecto operativo</th>
+                  <th class="p-3.5 font-semibold">Excel / Papeleta manual</th>
+                  <th class="p-3.5 font-semibold text-[#34d399]">Automatizado en tiempo real</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                <tr>
+                  <td class="p-3.5 font-medium text-dark dark:text-light">Cálculo de quórum</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Lento, depende de digitación manual durante la fila</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Instantáneo por coeficiente, diferenciando presencial, virtual y poderes</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-dark dark:text-light">Control de poderes</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Riesgo de duplicados o superar el tope del reglamento</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Validación automática según estatutos de la copropiedad</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-dark dark:text-light">Tiempo por votación</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">15 a 35 minutos entre recolección y conteo</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Menos de 2 minutos con resultados proyectados en vivo</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-dark dark:text-light">Adultos mayores</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Solo papeleta física (conteo separado)</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Celular sin apps + papeleta física unificada al instante</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-dark dark:text-light">Mayorías Art. 45 y 46</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Revisión manual propensa a error de fórmula</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Sello automático de Aprobada / No Aprobada en pantalla</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-dark dark:text-light">Soporte del acta</td>
+                  <td class="p-3.5 text-gray dark:text-slate-300">Días o semanas transcribiendo planillas</td>
+                  <td class="p-3.5 text-dark dark:text-slate-200">Acta en Word/PDF y reportes certificados al cierre</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Conclusión: exactitud es sinónimo de tranquilidad</h2>
+          <p>
+            Cuando los coeficientes suman exactamente 100%, los poderes respetan el reglamento y tanto el propietario en salón como el adulto mayor con papeleta ven reflejado su voto al instante, el ambiente de la asamblea cambia por completo: las decisiones fluyen más rápido y la Revisoría Fiscal recibe soportes claros desde el primer minuto. Para definir el mejor formato logístico según el tamaño de su conjunto, revise nuestro análisis sobre <a href="/blog/asamblea-presencial-virtual-mixta-colombia">asamblea presencial, virtual o mixta en Colombia</a>.
+          </p>
+        </div>
+      </article>
+
+      <!-- Bloque CTA estilo VotaSoft -->
+      <div class="mt-12 rounded-2xl bg-[#0f172a] text-white border border-emerald-500/30 p-7 sm:p-9 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#10b981]/20 text-[#10b981] mb-3">
+              VotaSoft by Jeroo Logic
+            </span>
+            <h2 class="text-2xl font-bold mb-2">Exactitud del 100% en coeficientes, quórum y poderes</h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Unifique votación desde celular y papeleta física en tiempo real, con validación automática de mayorías Art. 45 y 46 y soporte completo para su Revisoría Fiscal.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row md:flex-col gap-3 flex-shrink-0">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-[#059669] hover:bg-[#10b981] text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
+            >
+              <i class="fab fa-whatsapp text-lg"></i>
+              Cotizar VotaSoft por WhatsApp
+            </a>
+            <a
+              href="/Votasoft"
+              class="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
+            >
+              Conocer VotaSoft
+            </a>
+            <a
+              href="/votasoft/Brochure_Comercial_VotaSoft.pdf"
+              download="Brochure_Comercial_VotaSoft.pdf"
+              class="inline-flex items-center justify-center text-[#10b981] hover:underline font-medium text-sm"
+            >
+              Descargar Brochure PDF ↓
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/blog" class="inline-block bg-primary text-white px-7 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-lg">
+          ← Volver al Blog
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

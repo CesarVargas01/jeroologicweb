@@ -1,0 +1,221 @@
+---
+export const prerender = true;
+
+import Layout from '../../layouts/Layout.astro';
+
+const canonicalUrl = 'https://www.jeroologic.com/blog/evitar-impugnaciones-asambleas-ley-675';
+const pageTitle = 'Cómo evitar impugnaciones en asambleas PH (Ley 675)';
+const pageDescription =
+  'Guía práctica para blindar asambleas de Propiedad Horizontal en Colombia bajo la Ley 675: poderes, quórum, coeficientes, acta y privacidad Ley 1581.';
+const whatsappUrl =
+  'https://wa.me/573021347340?text=Hola%2C%20le%C3%AD%20su%20art%C3%ADculo%20en%20el%20blog%20y%20quiero%20cotizar%20VotaSoft%20para%20nuestra%20asamblea.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: 'Cómo evitar impugnaciones en asambleas de Propiedad Horizontal (Ley 675)',
+      description: pageDescription,
+      inLanguage: 'es-CO',
+      url: canonicalUrl,
+      mainEntityOfPage: canonicalUrl,
+      datePublished: '2026-12-28',
+      dateModified: '2026-12-28',
+      image: 'https://www.jeroologic.com/votasoft/screens/02-resultados-vivo.png',
+      author: {
+        '@type': 'Organization',
+        name: 'Jeroo Logic',
+        url: 'https://www.jeroologic.com',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Jeroo Logic',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://www.jeroologic.com/logo.svg',
+        },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.jeroologic.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.jeroologic.com/blog' },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Cómo evitar impugnaciones en asambleas PH (Ley 675)',
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  image="/votasoft/screens/02-resultados-vivo.png"
+  canonical={canonicalUrl}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+
+  <section class="pt-28 pb-16 bg-white dark:bg-dark">
+    <div class="max-w-4xl mx-auto px-5">
+      <nav aria-label="Migas de pan" class="text-sm text-gray dark:text-slate-400 mb-6">
+        <a href="/" class="hover:text-primary dark:hover:text-primary-light">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="/blog" class="hover:text-primary dark:hover:text-primary-light">Blog</a>
+        <span class="mx-2">/</span>
+        <span class="text-dark dark:text-light">Evitar impugnaciones (Ley 675)</span>
+      </nav>
+
+      <article>
+        <div class="flex flex-wrap gap-2 justify-center mb-4">
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+            Ley 675
+          </span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+            Asambleas PH
+          </span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            Ley 1581
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold text-dark dark:text-light text-center mb-4 leading-tight">
+          Cómo evitar impugnaciones en asambleas de Propiedad Horizontal (Ley 675)
+        </h1>
+        <p class="text-center text-gray dark:text-slate-400 text-sm mb-8">
+          Publicado el 28 de diciembre de 2026 por Jeroo Logic · Lectura de 5 min
+        </p>
+
+        <img
+          src="/votasoft/screens/04-control-asamblea.png"
+          alt="Control operativo y respaldo documental para prevenir impugnaciones en asambleas de Propiedad Horizontal bajo la Ley 675"
+          class="w-full rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 mb-10"
+        />
+
+        <div class="prose max-w-none text-dark dark:text-slate-200 prose-headings:text-dark dark:prose-headings:text-white prose-h2:text-primary dark:prose-h2:text-primary-light prose-strong:text-dark dark:prose-strong:text-white prose-a:text-[#059669] dark:prose-a:text-[#10b981]">
+          <p>
+            Una impugnación ante un juez civil no suele nacer porque la mayoría tomó una mala decisión, sino porque la administración o la mesa directiva no pudieron demostrar <strong>cómo se convocó, quién votó realmente y con qué coeficiente se aprobó cada punto</strong>. Bajo la Ley 675 de 2001, cualquier copropietario dispone de dos meses desde la comunicación o publicación del acta para demandar decisiones que contradigan la ley o el reglamento interno.
+          </p>
+          <p>
+            La buena noticia es que prevenir nulidades e impugnaciones no requiere abogados en cada silla ni reuniones eternas. Requiere orden verificable en cinco momentos clave: convocatoria, registro de asistencia, verificación de poderes, votación ponderada y cierre documental con protección de datos personales (Ley 1581).
+          </p>
+
+          <h2>1. Convocatoria limpia y verificable desde el primer día</h2>
+          <p>
+            Muchos procesos de impugnación prosperan antes de revisar una sola votación porque la convocatoria se envió fuera de plazo (menos de 15 días calendario para asambleas ordinarias) o no incluía la información completa del orden del día. Guarde siempre evidencia de envío por los canales previstos en el reglamento: correo electrónico, cartelera física y soporte de entrega de estados financieros y propuestas de presupuesto.
+          </p>
+          <p>
+            Recuerde que los temas que exigen <strong>mayoría calificada del 70% del coeficiente</strong> (Artículo 46 de la Ley 675), como cuotas extraordinarias que superen cuatro veces el valor de la expensa común, reformas al reglamento o desafectación de bienes comunes no esenciales, deben anunciarse de forma expresa en el orden del día.
+          </p>
+
+          <h2>2. Registro de asistencia y control de permanencia en sala</h2>
+          <p>
+            Las filas interminables con planillas de papel no solo retrasan el inicio de la asamblea: también abren la puerta a errores de transcripción, unidades duplicadas o registros extemporáneos. En reuniones mixtas o presenciales ocurre otro problema frecuente: asistentes desde casa que reciben un enlace reenviado por WhatsApp e intentan registrarse como presenciales.
+          </p>
+          <p>
+            Para cerrar esa brecha, conviene usar un <strong>código QR dinámico en la entrada</strong> que cambie periódicamente y valide presencia real, sumado al registro de salidas anticipadas (<em>Check-out</em>) cuando un propietario se retira antes de finalizar la sesión. De ese modo, el quórum refleja en todo momento el coeficiente realmente presente en sala. Si desea profundizar en cómo gestionar los números durante la jornada, revise nuestra guía sobre <a href="/blog/quorum-coeficientes-poderes-propiedad-horizontal">quórum, coeficientes y poderes en asambleas PH</a>.
+          </p>
+
+          <h2>3. Verificación automática de poderes según estatutos</h2>
+          <p>
+            Los poderes duplicados, sin firma o que superan el límite de representación permitido por el reglamento interno son la segunda causa más común de reclamos ante la Revisoría Fiscal. En asambleas de más de 100 unidades es casi imposible detectar a ojo si un apoderado ya recibió otro poder para una torre distinta o si una persona de la administración está representando unidades indebidamente.
+          </p>
+          <p>
+            Contar con reglas cargadas previamente —antes de abrir la puerta— garantiza que ninguna unidad quede representada dos veces y que el tope de poderes del reglamento se respete de manera automática e imparcial para todos los propietarios.
+          </p>
+
+          <h2>4. Votación ponderada por coeficiente y mayorías legales</h2>
+          <p>
+            En Colombia, salvo los casos puntuales previstos por la ley o el reglamento, el peso de cada voto depende del <strong>coeficiente de copropiedad</strong>, no únicamente del número de apartamentos que levantan la mano. Contar papeletas a mano bajo presión genera errores de suma, discusiones en tarima y dudas sobre si se alcanzó la mayoría ordinaria (Art. 45) o la mayoría calificada del 70% (Art. 46).
+          </p>
+          <p>
+            En copropiedades de uso mixto (vivienda y locales comerciales), separar las decisiones por sector Residencial o Comercial evita que un grupo decida sobre gastos que no le corresponden. Plataformas especializadas como <a href="/Votasoft">VotaSoft</a> unifican el voto por celular y la papeleta física para adultos mayores en tiempo real, mostrando en pantalla el quórum en sala y el resultado certificado al instante.
+          </p>
+
+          <h2>5. Checklist: 5 pruebas clave que blindan el acta</h2>
+          <p>
+            Antes de firmar y publicar el acta oficial, confirme que la administración y el comité verificador cuentan con estas cinco evidencias:
+          </p>
+          <ul>
+            <li><strong>Prueba 1 — Evidencia de convocatoria:</strong> fecha, medio de envío, orden del día completo y anexos financieros publicados en plazo legal.</li>
+            <li><strong>Prueba 2 — Registro exacto de quórum inicial y por votación:</strong> listado certificado de unidades presentes, virtuales y representadas por poder, con su coeficiente exacto.</li>
+            <li><strong>Prueba 3 — Validación de poderes conforme a estatutos:</strong> soporte digital de los poderes aceptados y constancia de que no se excedieron los límites internos.</li>
+            <li><strong>Prueba 4 — Acta fiel por cada punto votado:</strong> porcentaje a favor, en contra y en blanco, indicando claramente si aplicaba mayoría ordinaria (Art. 45) o calificada (Art. 46).</li>
+            <li><strong>Prueba 5 — Quórum de Cierre y privacidad Ley 1581:</strong> soporte objetivo de permanencia al final de la jornada y cuidado estricto de datos sensibles al publicar el acta para toda la comunidad.</li>
+          </ul>
+          <p>
+            Al publicar el acta en cartelera o enviarla por correo, evite exponer cédulas, teléfonos privados, direcciones alternas o detalles financieros individuales que no sean indispensables. La Ley 1581 exige aplicar el principio de minimización de datos personales incluso en documentos de Propiedad Horizontal.
+          </p>
+
+          <h2>Preguntas frecuentes sobre impugnaciones en asambleas PH</h2>
+
+          <h3>¿Cuánto plazo tiene un propietario para impugnar una decisión de asamblea?</h3>
+          <p>
+            Según el Artículo 49 de la Ley 675 de 2001 y las normas del Código General del Proceso, el administrador, el revisor fiscal y los propietarios pueden impugnar las decisiones de la asamblea dentro de los <strong>dos (2) meses siguientes</strong> a la fecha del acto o a la publicación del acta cuando esta sea obligatoria.
+          </p>
+
+          <h3>¿Se puede impugnar un acta porque el quórum bajó a mitad de la reunión?</h3>
+          <p>
+            Sí. Si varios propietarios se retiran antes de votar un punto y el coeficiente presente cae por debajo del mínimo exigido para deliberar y decidir (por ejemplo, menos del 50% en mayoría ordinaria), la decisión tomada sin quórum queda expuesta a nulidad. Por eso es vital registrar salidas anticipadas y certificar el Quórum de Cierre.
+          </p>
+
+          <h3>¿Una asamblea mixta o virtual tiene la misma validez jurídica que una presencial?</h3>
+          <p>
+            Sí, siempre que se garantice la participación en tiempo real, la verificación de identidad de quien vota, el cálculo fiel por coeficiente y la prueba completa de las decisiones. Si está evaluando el formato para su conjunto, le recomendamos leer nuestra comparativa sobre <a href="/blog/asamblea-presencial-virtual-mixta-colombia">asamblea presencial, virtual o mixta en Colombia</a>.
+          </p>
+        </div>
+      </article>
+
+      <!-- Bloque CTA estilo VotaSoft -->
+      <div class="mt-12 rounded-2xl bg-[#0f172a] text-white border border-emerald-500/30 p-7 sm:p-9 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#10b981]/20 text-[#10b981] mb-3">
+              VotaSoft by Jeroo Logic
+            </span>
+            <h2 class="text-2xl font-bold mb-2">Blinde su próxima asamblea sin alargar la reunión</h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Conozca cómo operamos asambleas presenciales, virtuales y mixtas con QR dinámico, control de poderes y acta lista al cierre bajo Ley 675 y Ley 1581.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row md:flex-col gap-3 flex-shrink-0">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-[#059669] hover:bg-[#10b981] text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
+            >
+              <i class="fab fa-whatsapp text-lg"></i>
+              Cotizar VotaSoft por WhatsApp
+            </a>
+            <a
+              href="/Votasoft"
+              class="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
+            >
+              Conocer VotaSoft
+            </a>
+            <a
+              href="/votasoft/Brochure_Comercial_VotaSoft.pdf"
+              download="Brochure_Comercial_VotaSoft.pdf"
+              class="inline-flex items-center justify-center text-[#10b981] hover:underline font-medium text-sm"
+            >
+              Descargar Brochure PDF ↓
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/blog" class="inline-block bg-primary text-white px-7 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-lg">
+          ← Volver al Blog
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

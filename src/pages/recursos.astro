@@ -3,6 +3,7 @@ export const prerender = true; // Página estática
 
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import GridCard from '../components/GridCard.astro';
 
 const projects = [
   {
@@ -27,9 +28,36 @@ const projects = [
     tags: ["MySQL", "MongoDB", "Python"],
   },
 ];
+
+const featuredArticles = [
+  {
+    href: "/blog/evitar-impugnaciones-asambleas-ley-675",
+    imgSrc: "/votasoft/screens/04-control-asamblea.png",
+    imgAlt: "Cómo evitar impugnaciones en asambleas de Propiedad Horizontal bajo la Ley 675",
+    title: "Cómo evitar impugnaciones en asambleas PH (Ley 675)",
+    description: "Checklist de las 5 pruebas clave para blindar actas, poderes, quórum y votaciones bajo Ley 675 y Ley 1581.",
+    tags: ["Propiedad Horizontal", "Ley 675", "Actas"],
+  },
+  {
+    href: "/blog/quorum-coeficientes-poderes-propiedad-horizontal",
+    imgSrc: "/votasoft/screens/02-resultados-vivo.png",
+    imgAlt: "Cálculo de quórum, coeficientes y poderes en asambleas de Propiedad Horizontal",
+    title: "Quórum, coeficientes y poderes en asambleas PH",
+    description: "Evite errores de cálculo e integre votación por celular y papeleta física para adultos mayores sin frenar la reunión.",
+    tags: ["Propiedad Horizontal", "Quórum", "Coeficientes"],
+  },
+  {
+    href: "/blog/asamblea-presencial-virtual-mixta-colombia",
+    imgSrc: "/votasoft/screens/03-puerta-qr.png",
+    imgAlt: "Comparativa de asamblea presencial, virtual y mixta en Colombia",
+    title: "Asamblea presencial, virtual o mixta en Colombia",
+    description: "Tiempos, logística con QR en puerta, turnos de palabra equilibrados y costos reales para conjuntos de 100 a 600+ unidades.",
+    tags: ["Propiedad Horizontal", "Asambleas", "Logística"],
+  },
+];
 ---
 
-<Layout title="Recursos - Jeroo Logic" description="Descubre los proyectos recientes de Jeroo Logic: sistemas de automatización, plataformas eCommerce y migraciones de bases de datos. Conoce nuestras soluciones tecnológicas.">
+<Layout title="Recursos - Jeroo Logic" description="Descubre los proyectos recientes, guías de Propiedad Horizontal y artículos del blog de Jeroo Logic para optimizar tu organización.">
   <!-- Projects Section -->
   <section class="py-[100px] bg-gradient-to-br from-[#f0f9ff] to-[#e0f2fe] dark:from-sky-900 dark:to-sky-800" id="projects">
     <div class="w-full max-w-screen-xl mx-auto px-5">
@@ -51,6 +79,41 @@ const projects = [
           />
         ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    </Layout>
+  <!-- Featured Blog & Guides Section -->
+  <section class="py-[90px] bg-white dark:bg-dark" id="guias-blog">
+    <div class="w-full max-w-screen-xl mx-auto px-5">
+      <div class="text-center mb-[50px]">
+        <h2 class="text-4xl text-dark dark:text-light mb-4 relative inline-block">
+          Guías y Artículos del Blog
+          <div class="absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-[80px] h-[4px] bg-primary rounded-md"></div>
+        </h2>
+        <p class="text-gray dark:text-light-gray max-w-3xl mt-5 mx-auto">
+          Contenido práctico sobre asambleas de Propiedad Horizontal, Ley 675, automatización y tecnología aplicada.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {featuredArticles.map(post => (
+          <GridCard
+            href={post.href}
+            imgSrc={post.imgSrc}
+            imgAlt={post.imgAlt}
+            title={post.title}
+            description={post.description}
+            tags={post.tags}
+          />
+        ))}
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 mt-12">
+        <a href="/blog" class="inline-block bg-primary text-white px-7 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5 hover:shadow-lg">
+          Ver todos los artículos del Blog →
+        </a>
+        <a href="/certificaciones" class="inline-block bg-transparent border-2 border-primary text-primary dark:border-primary-light dark:text-primary-light px-7 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-primary hover:text-white dark:hover:bg-primary-light dark:hover:text-dark">
+          Ver Certificaciones
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

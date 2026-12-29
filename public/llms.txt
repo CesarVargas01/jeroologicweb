@@ -33,3 +33,8 @@
 - URL: https://www.jeroologic.com/#services
 - Servicios: Automatización de procesos (n8n, Make), diseño y optimización de bases de datos, soluciones cloud, desarrollo web a la medida, integraciones y análisis de datos.
 - Contacto general Jeroo Logic: WhatsApp +57 302 134 7340 · contacto@jeroologic.com
+
+## Blog — Propiedad Horizontal y Asambleas (Colombia)
+- Cómo evitar impugnaciones en asambleas PH (Ley 675): https://www.jeroologic.com/blog/evitar-impugnaciones-asambleas-ley-675
+- Quórum, coeficientes y poderes en asambleas PH: https://www.jeroologic.com/blog/quorum-coeficientes-poderes-propiedad-horizontal
+- Asamblea presencial, virtual o mixta en Colombia: https://www.jeroologic.com/blog/asamblea-presencial-virtual-mixta-colombia
