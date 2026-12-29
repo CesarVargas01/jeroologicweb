@@ -193,7 +193,8 @@ const navLinks: NavLink[] = [
   <div id="mobileMenu" class="md:hidden fixed top-0 left-0 w-full h-screen bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center overflow-y-auto py-24 transition-transform duration-500 ease-in-out transform -translate-y-full z-40 dark:bg-dark/95" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
     <h2 id="mobile-menu-title" class="sr-only">Menú de navegación móvil</h2>
     
-    <ul class="flex flex-col items-center space-y-4 w-full px-8" role="menu">
+    <nav aria-label="Navegación móvil" class="w-full px-8">
+      <ul class="flex flex-col items-center space-y-4 w-full">
        {navLinks.map(link => (
           <li class="w-full">
              <a
@@ -236,7 +237,7 @@ const navLinks: NavLink[] = [
                         )}
                       </span>
                       {subLink.description && (
-                        <span class="block text-xs text-slate-500 dark:text-slate-400 font-normal mt-0.5">
+                        <span class="block text-xs text-slate-600 dark:text-slate-400 font-normal mt-0.5">
                           {subLink.description}
                         </span>
                       )}
@@ -248,7 +249,8 @@ const navLinks: NavLink[] = [
             )}
           </li>
         ))}
-    </ul>
+      </ul>
+    </nav>
   </div>
 </header>
 
