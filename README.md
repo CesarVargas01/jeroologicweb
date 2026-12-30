@@ -15,7 +15,7 @@ Sitio web corporativo de Jeroo Logic, especializada en soluciones de software y 
 
 ## 📁 Estructura del Proyecto
 
-```
+``` wivm ofqw xwph oact
 /
 ├── public/
 │   ├── images/          # Imágenes y assets estáticos

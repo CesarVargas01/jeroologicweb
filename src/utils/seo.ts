@@ -25,7 +25,7 @@ export function generateStructuredData(config: StructuredDataConfig = {}) {
     logo: 'https://www.jeroologic.com/logo.svg',
     telephone: '+57-302-134-7340',
     addressCountry: 'CO',
-    sameAs: ['https://wa.me/573021347340', 'https://t.me/573021347340'],
+    sameAs: ['https://wa.me/573021347340', 'https://t.me/JerooLogic'],
     serviceType: 'Software Development',
     serviceDescription: 'Automatización de procesos, desarrollo web, bases de datos y soluciones cloud'
   };
