@@ -55,6 +55,10 @@ class FormManager {
     const text = this.buildWhatsAppMessage(formData);
     const whatsappUrl = `https://wa.me/573021347340?text=${encodeURIComponent(text)}`;
 
+    window.gtag?.('event', 'whatsapp_form_submit', {
+      page_path: location.pathname,
+    });
+
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
     this.showNotification(

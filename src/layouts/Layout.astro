@@ -113,7 +113,7 @@ const structuredData = generateStructuredData();
     <!-- JavaScript modules -->
     <script src="/js/shared-validation.js?v=2" defer is:inline></script>
     <script src="/js/navigation.js" defer is:inline></script>
-    <script src="/js/forms.js?v=3" defer is:inline></script>
+    <script src="/js/forms.js?v=4" defer is:inline></script>
     <script src="/js/scroll-effects.js" defer is:inline></script>
   </head>
   <body>
@@ -151,5 +151,83 @@ const structuredData = generateStructuredData();
 
     <!-- Footer -->
     <Footer />
+
+    <!-- Google Analytics 4 (diferido para 0 impacto en LCP/PageSpeed) + eventos comerciales sin PII -->
+    <script is:inline>
+      (function () {
+        var GA_ID = 'G-2V302DXJL5';
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID);
+
+        var loaded = false;
+        var loadGA = function () {
+          if (loaded) return;
+          loaded = true;
+          ['pointerdown', 'keydown', 'scroll'].forEach(function (evt) {
+            window.removeEventListener(evt, loadGA);
+          });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+        };
+
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (evt) {
+          window.addEventListener(evt, loadGA, { once: true, passive: true });
+        });
+
+        if (document.readyState === 'complete') {
+          setTimeout(loadGA, 2000);
+        } else {
+          window.addEventListener(
+            'load',
+            function () {
+              setTimeout(loadGA, 2000);
+            },
+            { once: true }
+          );
+        }
+
+        document.addEventListener('click', function (e) {
+          if (!(e.target instanceof Element)) return;
+
+          var waEl = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+          if (waEl) {
+            loadGA();
+            window.gtag('event', 'whatsapp_click', {
+              page_path: location.pathname,
+              button_label: (waEl.getAttribute('aria-label') || waEl.textContent || '')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .slice(0, 80),
+            });
+            return;
+          }
+
+          var pdfEl = e.target.closest('a[href$=".pdf"], a[download]');
+          if (pdfEl) {
+            loadGA();
+            window.gtag('event', 'brochure_download', {
+              page_path: location.pathname,
+              file_name: pdfEl.getAttribute('download') || (pdfEl.pathname.split('/').pop() || ''),
+            });
+            return;
+          }
+
+          var contactEl = e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+          if (contactEl) {
+            loadGA();
+            window.gtag('event', 'contact_click', {
+              page_path: location.pathname,
+              method: contactEl.href.startsWith('mailto:') ? 'email' : 'phone',
+            });
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

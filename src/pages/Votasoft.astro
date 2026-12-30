@@ -1089,6 +1089,12 @@ const votasoftSchema = {
           `• Mes estimado: ${month}`,
         ].join('\n');
 
+        (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
+          'event',
+          'votasoft_quoter_submit',
+          { units, modality, month }
+        );
+
         const url = `https://wa.me/573021347340?text=${encodeURIComponent(message)}`;
         window.open(url, '_blank', 'noopener,noreferrer');
       });

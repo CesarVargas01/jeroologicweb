@@ -3,7 +3,7 @@
 ## 1. Stack, Renderizado y Comandos
 - **Core:** Astro `5.13.2`, TypeScript `5.9.2`. Sitio **100% estático (SSG)** sin backend, sin adaptador SSR ni Vercel KV.
 - **UI/Estilos:** Tailwind CSS `3.4.17` (`@astrojs/tailwind`, `@tailwindcss/typography`), `astro-icon` (`fa-brands`, `mdi`), Font Awesome 6.4 CDN, `public/global.css`. Sin frameworks JS de cliente (solo vanilla JS en `public/js/*` y script inline en `ThemeToggleButton.astro`; cero directivas `client:*`).
-- **SEO/Calidad:** `@astrojs/sitemap`, `@astrojs/check`, ESLint 8, Prettier 3.
+- **SEO/Calidad/Analítica:** `@astrojs/sitemap`, `@astrojs/check`, ESLint 8, Prettier 3, GA4 (`G-2V302DXJL5`) cargado de forma diferida en `src/layouts/Layout.astro` sin envío de PII. Eventos personalizados: `whatsapp_click`, `brochure_download`, `contact_click` (globales en `Layout.astro`), `whatsapp_form_submit` (`public/js/forms.js`) y `votasoft_quoter_submit` (`src/pages/Votasoft.astro`).
 - **Modo SSG (`astro.config.mjs` + `vercel.json`):** `output: 'static'` (todas las páginas se generan como HTML estático en `dist/`). `vercel.json` gestiona las cabeceras de seguridad (CSP, HSTS, X-Frame-Options, etc.), caché de assets y redirección permanente `308` de `/votasoft` → `/Votasoft`.
 - **Comandos (`package.json`):** `npm run dev` | `npm run build` | `npm run preview` | `npm run type-check` (`astro check`) | `npm run lint` | `npm run format:check`.
 
